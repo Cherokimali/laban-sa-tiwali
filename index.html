@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>LABAN SA TIWALI, LET'S GO!</title>
+<meta property="og:title" content="LABAN SA TIWALI, LET'S GO! — Kainin ang Katotohanan">
+<meta property="og:description" content="Larong laban sa katiwalian. Maisug vs. Tongpats, Peke, at Bangag — takbuhin ang labirinto, kunin ang katotohanan!">
+<meta property="og:image" content="poster.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LABAN SA TIWALI, LET'S GO!">
+<meta name="twitter:image" content="poster.png">
+<style>
+  :root{
+    --bg-dark:#07070c;
+    --green:#39ff14;
+    --yellow:#39ff14;
+    --silver:#c9c9c9;
+    --red:#ff3b30;
+    --pink:#ff7ad9;
+    --cyan:#39e5ff;
+    --wall:#1c3fae;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;min-height:100vh;
+    background:radial-gradient(ellipse at 50% 0%, #10131a 0%, var(--bg-dark) 60%);
+    font-family:'Courier New', monospace;
+    color:var(--silver);
+    display:flex;align-items:center;justify-content:center;
+    overscroll-behavior:none;
+    touch-action:none;
+  }
+  .cabinet{
+    width:520px;max-width:96vw;
+    background:linear-gradient(180deg,#1c1e26,#0c0d12 70%);
+    border:6px solid #000;border-radius:18px;
+    padding:16px 18px 20px;
+    box-shadow:0 0 0 3px #2a2c36, 0 20px 60px rgba(0,0,0,.7);
+  }
+  .marquee{text-align:center;padding:6px 6px 10px;}
+  .title{font-size:20px;font-weight:700;color:var(--yellow);letter-spacing:2px;
+    text-shadow:0 0 8px rgba(57,255,20,.5);}
+  .subtitle{font-size:10.5px;color:var(--cyan);margin-top:4px;letter-spacing:1px;}
+  .hud{display:flex;justify-content:space-between;padding:4px 4px 8px;font-size:12px;letter-spacing:1px;}
+  .hud b{color:var(--yellow);}
+  .screen-wrap{position:relative;border:8px solid #000;border-radius:6px;background:#000;
+    box-shadow:inset 0 0 30px rgba(0,0,0,.9);}
+  canvas{display:block;width:100%;image-rendering:pixelated;background:#000;}
+  .scanlines{pointer-events:none;position:absolute;inset:0;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 2px,rgba(0,0,0,.16) 3px,rgba(0,0,0,0) 4px);
+    mix-blend-mode:multiply;}
+  .start-btn{display:block;margin:14px auto 0;padding:10px 26px;background:var(--yellow);
+    color:#062600;border:none;font-family:inherit;font-weight:700;font-size:13px;letter-spacing:2px;
+    border-radius:4px;cursor:pointer;box-shadow:0 4px 0 #1d8a0b,0 0 18px rgba(57,255,20,.35);}
+  .start-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d8a0b;}
+  .controls-panel{display:flex;justify-content:center;gap:18px;margin-top:12px;
+    padding:8px 10px;background:#0c0d12;border:2px solid #262830;border-radius:6px;font-size:11px;
+    color:#8a8ea0;letter-spacing:.5px;flex-wrap:wrap;}
+  .controls-panel b{color:var(--yellow);}
+  .controls-panel .k{display:inline-block;background:#1e2029;border:1px solid #3a3d4a;
+    border-bottom:2px solid #3a3d4a;border-radius:3px;padding:1px 6px;color:#fff;margin:0 2px;}
+  .footer-note{text-align:center;color:#4b4e58;font-size:10px;margin-top:10px;letter-spacing:.5px;}
+  .legend{display:flex;justify-content:center;gap:12px;margin-top:8px;font-size:9.5px;flex-wrap:wrap;}
+  .legend span{display:inline-flex;align-items:center;gap:4px;}
+  .swatch{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  .dpad{
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    margin:14px auto 4px;user-select:none;-webkit-user-select:none;
+  }
+  .dmid{display:flex;gap:52px;}
+  .dbtn{
+    width:52px;height:52px;font-size:20px;
+    background:#1e2029;color:var(--yellow);
+    border:1px solid #3a3d4a;border-bottom:3px solid #3a3d4a;
+    border-radius:10px;
+    touch-action:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .dbtn:active{transform:translateY(2px);border-bottom-width:1px;background:#2a2d3a;}
+  @media (min-width:600px){ .dpad{ display:none; } }
+</style>
+</head>
+<body>
+<div class="cabinet">
+  <div class="marquee">
+    <div class="title">LABAN SA TIWALI, LET'S GO!</div>
+    <div class="subtitle">LABANAN ANG TONGPATS, PEKE AT BANGAG — TAKBUHIN ANG LABIRINTO</div>
+  </div>
+
+  <div class="hud">
+    <div>SCORE: <b id="scoreTxt">0</b></div>
+    <div>BUHAY: <b id="livesTxt">●●●</b></div>
+    <div>LEVEL: <b id="levelTxt">1</b></div>
+  </div>
+
+  <div class="screen-wrap">
+    <canvas id="game" width="418" height="462"></canvas>
+    <div class="scanlines"></div>
+  </div>
+
+  <button class="start-btn" id="startBtn">SIMULAN</button>
+
+  <div class="controls-panel">
+    <div><b>Galaw:</b> <span class="k">←</span><span class="k">→</span><span class="k">↑</span><span class="k">↓</span> o <span class="k">WASD</span> — <b>Suntok:</b> <span class="k">SPACE</span> — o gamitin ang D-pad/👊 sa ibaba (mobile)</div>
+  </div>
+
+  <div class="dpad" id="dpad">
+    <button class="dbtn dup" data-dx="0" data-dy="-1">▲</button>
+    <div class="dmid">
+      <button class="dbtn dleft" data-dx="-1" data-dy="0">◀</button>
+      <button class="dbtn dright" data-dx="1" data-dy="0">▶</button>
+    </div>
+    <button class="dbtn ddown" data-dx="0" data-dy="1">▼</button>
+    <button class="dbtn punch-btn" id="punchBtn" style="margin-top:8px;">👊</button>
+  </div>
+
+  <div class="legend">
+    <span><span class="swatch" style="background:#ff3b30"></span>Tongpats — direktang habol</span>
+    <span><span class="swatch" style="background:#ff7ad9"></span>Peke — umaabang sa dadaanan mo</span>
+    <span><span class="swatch" style="background:#b06bff"></span>Bangag — random-random ang galaw, may kilig na tunog</span>
+  </div>
+  <div class="footer-note">PROTOTYPE v0.3 — kunin ang T/P/B na icon para sa 2x/3x puntos. Pindutin ang SPACE (o 👊 sa telepono) para bugbugin ang multo nang harapan!</div>
+</div>
+
+<script>
+(function(){
+  const canvas=document.getElementById('game'), ctx=canvas.getContext('2d');
+  const CELL=22, COLS=19, ROWS=21;
+  const TUNNEL_ROW=10;
+  const W=COLS*CELL, H=ROWS*CELL;
+
+  // ---------- maze generation ----------
+  // 0=wall, 1=dot, 2=empty(no dot), 3=power pellet
+  let maze=[];
+  function buildMaze(){
+    maze=[];
+    for(let r=0;r<ROWS;r++){
+      const row=[];
+      for(let c=0;c<COLS;c++){
+        let v;
+        if(r===0||r===ROWS-1) v=0;
+        else if(c===0||c===COLS-1) v = (r===TUNNEL_ROW) ? 2 : 0;
+        else if(r%2===0 && c%2===0 && r!==TUNNEL_ROW) v=0;
+        else v=1;
+        row.push(v);
+      }
+      maze.push(row);
+    }
+    // ghost house (center)
+    const midC = Math.floor(COLS/2); // 9
+    maze[9][midC-1]=0; maze[9][midC]=2; maze[9][midC+1]=0; // gate at midC
+    maze[10][midC-1]=2; maze[10][midC]=2; maze[10][midC+1]=2; // interior
+    maze[11][midC-1]=0; maze[11][midC]=0; maze[11][midC+1]=0; // floor sealed
+
+    // power pellets at corners
+    maze[1][1]=3; maze[1][COLS-2]=3; maze[ROWS-2][1]=3; maze[ROWS-2][COLS-2]=3;
+  }
+
+  function isWallAt(col,row){
+    if(row===TUNNEL_ROW){
+      if(col<0) col=COLS-1;
+      if(col>=COLS) col=0;
+    }
+    if(row<0||row>=ROWS||col<0||col>=COLS) return true;
+    return maze[row][col]===0;
+  }
+  function wrapCol(col,row){
+    if(row===TUNNEL_ROW){
+      if(col<0) return COLS-1;
+      if(col>=COLS) return 0;
+    }
+    return col;
+  }
+
+  // ---------- sound (synthesized, no files needed) ----------
+  let actx=null;
+  function ensureAudio(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } }
+  function tone(freq,dur,type='sine',vol=0.14,delay=0,slideTo=null){
+    if(!actx) return;
+    const t0=actx.currentTime+delay;
+    const osc=actx.createOscillator(), gain=actx.createGain();
+    osc.type=type; osc.frequency.setValueAtTime(freq,t0);
+    if(slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0+dur);
+    gain.gain.setValueAtTime(vol,t0);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0+dur);
+    osc.connect(gain); gain.connect(actx.destination);
+    osc.start(t0); osc.stop(t0+dur+0.02);
+  }
+  let wakaToggle=false;
+  function sfxChomp(){ wakaToggle=!wakaToggle; tone(wakaToggle?260:200, 0.06, 'square', 0.08); }
+  function sfxPellet(){ tone(520,0.09,'square',0.12); tone(700,0.09,'square',0.1,0.09); }
+  function sfxEatGhost(){ tone(300,0.05,'square',0.13); tone(500,0.05,'square',0.13,0.05); tone(800,0.08,'square',0.13,0.1); }
+  function sfxHurt(){ tone(180,0.25,'sawtooth',0.12,0,60); }
+  function sfxWin(){ [523,659,784,1047].forEach((f,i)=>tone(f,0.15,'square',0.12,i*0.12)); }
+  function sfxBonus(mult){
+    const notes = mult>=3 ? [440,660,880,1100] : [440,660,880];
+    notes.forEach((f,i)=>tone(f,0.09,'square',0.11,i*0.06));
+  }
+  function sfxPunch(){ tone(140,0.06,'square',0.16); tone(90,0.09,'sawtooth',0.12,0.03); }
+  function sfxWhiff(){ tone(220,0.05,'triangle',0.05); }
+  // BANGAG's cute giggle: a quick wobbly pitch bounce
+  function sfxGiggle(){
+    if(!actx) return;
+    const t0=actx.currentTime;
+    const osc=actx.createOscillator(), gain=actx.createGain();
+    osc.type='triangle';
+    osc.frequency.setValueAtTime(440,t0);
+    for(let i=0;i<4;i++){
+      osc.frequency.setValueAtTime(440 + (i%2===0?120:-40), t0+i*0.045);
+    }
+    gain.gain.setValueAtTime(0.09,t0);
+    gain.gain.exponentialRampToValueAtTime(0.001,t0+0.22);
+    osc.connect(gain); gain.connect(actx.destination);
+    osc.start(t0); osc.stop(t0+0.24);
+  }
+
+
+  let started=false, gameOver=false, win=false;
+  let score=0, lives=3, level=1;
+  let dotsLeft=0;
+  let frightTimer=0, eatCombo=0;
+  let floatTexts=[], particles=[];
+  function addFloat(x,y,text,color){ floatTexts.push({x,y,text,color,life:50}); }
+  function addParticles(x,y,color,n){
+    for(let i=0;i<n;i++) particles.push({x,y,vx:(Math.random()-0.5)*3.4,vy:-(Math.random()*2.6+0.6),life:22,color});
+  }
+  function updateFloats(){
+    floatTexts.forEach(f=>{ f.y-=0.7; f.life--; });
+    floatTexts=floatTexts.filter(f=>f.life>0);
+    particles.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=0.12; p.life--; });
+    particles=particles.filter(p=>p.life>0);
+  }
+  function drawFloats(){
+    floatTexts.forEach(f=>{
+      ctx.save(); ctx.globalAlpha=Math.min(1,f.life/24); ctx.fillStyle=f.color;
+      ctx.textAlign='center'; ctx.font='bold 10px monospace';
+      ctx.fillText(f.text, f.x, f.y);
+      ctx.restore();
+    });
+    particles.forEach(p=>{
+      ctx.fillStyle=p.color; ctx.globalAlpha=Math.max(0,p.life/22);
+      ctx.fillRect(p.x,p.y,3,3); ctx.globalAlpha=1;
+    });
+  }
+  const keys={};
+  window.addEventListener('keydown',e=>{
+    if(e.code==='Space'){
+      if(!keys['Space']) doPunch();
+      keys['Space']=true; e.preventDefault(); return;
+    }
+    keys[e.code]=true;
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code)) e.preventDefault();
+  });
+  window.addEventListener('keyup',e=>keys[e.code]=false);
+
+  const player={
+    x:9*CELL, y:18*CELL, dir:{dx:0,dy:0}, nextDir:{dx:0,dy:0}, speed:1.5, mouth:0, punchCd:0, punchFx:0
+  };
+
+  const GHOST_DEFS=[
+    {name:'TONGPATS', color:'#ff3b30', type:'chase'},
+    {name:'PEKE', color:'#ff7ad9', type:'ambush'},
+    {name:'BANGAG', color:'#b06bff', type:'random'}
+  ];
+  let ghosts=[];
+  function resetGhosts(){
+    const midC=Math.floor(COLS/2);
+    ghosts=GHOST_DEFS.map((def,i)=>({
+      ...def,
+      x:(midC-1+i)*CELL, y:10*CELL,
+      dir:{dx:0,dy:-1},
+      mode:'house', // house -> normal -> frightened -> eyes
+      houseTimer: i*90 + 60,
+      speed:1.08
+    }));
+  }
+
+  // ---------- bonus collectibles: TONGPATS / PEKE / BANGAG icons scattered on top of dots ----------
+  // Rows are all odd so they're guaranteed open paths regardless of the maze's pillar pattern.
+  const BONUS_LAYOUT=[
+    {row:1, col:2,  name:'TONGPATS', mult:3},
+    {row:1, col:16, name:'BANGAG',   mult:3},
+    {row:19,col:2,  name:'BANGAG',   mult:3},
+    {row:19,col:16, name:'PEKE',     mult:3},
+    {row:1, col:9,  name:'PEKE',     mult:2},
+    {row:19,col:9,  name:'TONGPATS', mult:2},
+    {row:7, col:4,  name:'PEKE',     mult:2},
+    {row:7, col:14, name:'TONGPATS', mult:2},
+    {row:13,col:4,  name:'BANGAG',   mult:2},
+    {row:13,col:14, name:'PEKE',     mult:2}
+  ];
+  const BONUS_COLOR={TONGPATS:'#ff3b30', PEKE:'#ff7ad9', BANGAG:'#b06bff'};
+  const BONUS_LETTER={TONGPATS:'T', PEKE:'P', BANGAG:'B'};
+  let bonusSpots=[];
+  function buildBonusSpots(){
+    bonusSpots = BONUS_LAYOUT
+      .filter(b=> maze[b.row] && maze[b.row][b.col]===1)
+      .map(b=>({...b, eaten:false}));
+  }
+  function bonusAt(row,col){
+    return bonusSpots.find(b=>!b.eaten && b.row===row && b.col===col) || null;
+  }
+
+  function countDots(){
+    let n=0;
+    for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) if(maze[r][c]===1||maze[r][c]===3) n++;
+    return n;
+  }
+
+  function resetPositions(){
+    player.x=9*CELL; player.y=18*CELL; player.dir={dx:0,dy:0}; player.nextDir={dx:0,dy:0};
+    resetGhosts();
+  }
+
+  function newLevel(){
+    buildMaze();
+    dotsLeft=countDots();
+    buildBonusSpots();
+    resetPositions();
+    frightTimer=0; eatCombo=0;
+  }
+
+  function aligned(x,y){
+    return Math.abs(x - Math.round(x/CELL)*CELL) < 0.6 && Math.abs(y - Math.round(y/CELL)*CELL) < 0.6;
+  }
+  function cellOf(x,y){ return {col:Math.round(x/CELL), row:Math.round(y/CELL)}; }
+
+  // ---------- update ----------
+  function updatePlayer(){
+    let dx=0,dy=0;
+    if(keys['ArrowLeft']||keys['KeyA']){dx=-1;dy=0;}
+    else if(keys['ArrowRight']||keys['KeyD']){dx=1;dy=0;}
+    else if(keys['ArrowUp']||keys['KeyW']){dx=0;dy=-1;}
+    else if(keys['ArrowDown']||keys['KeyS']){dx=0;dy=1;}
+    if(dx!==0||dy!==0) player.nextDir={dx,dy};
+
+    if(aligned(player.x,player.y)){
+      const {col,row}=cellOf(player.x,player.y);
+      const wcol = wrapCol(col,row);
+      if(player.x<0) player.x = (COLS-1)*CELL;
+      if(player.x>=W) player.x = 0;
+
+      if(!isWallAt(wcol+player.nextDir.dx, row+player.nextDir.dy)){
+        player.dir=player.nextDir;
+      } else if(isWallAt(wcol+player.dir.dx,row+player.dir.dy)){
+        player.dir={dx:0,dy:0};
+      }
+      // eat
+      const cell=maze[row][wcol];
+      if(cell===1){
+        maze[row][wcol]=2; dotsLeft--;
+        const bonus=bonusAt(row,wcol);
+        if(bonus){
+          bonus.eaten=true;
+          const pts=10*bonus.mult;
+          score+=pts;
+          addFloat(player.x, player.y-24, bonus.name+' x'+bonus.mult+'! +'+pts, BONUS_COLOR[bonus.name]);
+          addParticles(player.x, player.y, BONUS_COLOR[bonus.name], 10);
+          sfxBonus(bonus.mult);
+        } else {
+          score+=10; sfxChomp();
+        }
+      } else if(cell===3){
+        maze[row][wcol]=2; score+=50; dotsLeft--;
+        frightTimer=420; eatCombo=0; sfxPellet();
+        ghosts.forEach(g=>{ if(g.mode==='normal') g.mode='frightened'; });
+      }
+    }
+    player.x += player.dir.dx*player.speed;
+    player.y += player.dir.dy*player.speed;
+    player.mouth += 0.3;
+    if(player.punchCd>0) player.punchCd--;
+    if(player.punchFx>0) player.punchFx--;
+  }
+
+  function doPunch(){
+    if(!started || gameOver || win) return;
+    if(player.punchCd>0) return;
+    player.punchCd=26;
+    player.punchFx=12;
+    let hitAny=false;
+    ghosts.forEach(g=>{
+      if(g.mode==='house'||g.mode==='eyes') return;
+      const dist=Math.hypot(g.x-player.x, g.y-player.y);
+      if(dist < CELL*1.15){
+        hitAny=true;
+        if(g.mode==='frightened'){
+          eatCombo++; score += 200*Math.pow(2,Math.min(3,eatCombo-1));
+        } else {
+          score += 150; // fighting a normal ghost head-on pays out less than a proper audit (pellet) combo
+        }
+        g.mode='eyes';
+        addFloat(g.x, g.y-20, 'BAGSAK!', BONUS_COLOR[g.name] || '#39ff14');
+        addParticles(g.x, g.y, g.color, 12);
+      }
+    });
+    if(hitAny) sfxPunch(); else sfxWhiff();
+  }
+
+  function ghostSpeed(g){
+    if(g.mode==='eyes') return 2.6;
+    if(g.mode==='frightened') return 0.7;
+    return g.speed;
+  }
+
+  function chooseGhostDir(g){
+    const {col,row}=cellOf(g.x,g.y);
+    const wcol=wrapCol(col,row);
+    const dirs=[{dx:1,dy:0},{dx:-1,dy:0},{dx:0,dy:1},{dx:0,dy:-1}];
+    let candidates=dirs.filter(d=>{
+      if(d.dx===-g.dir.dx && d.dy===-g.dir.dy && (g.dir.dx||g.dir.dy)) return false; // no reverse
+      return !isWallAt(wcol+d.dx,row+d.dy);
+    });
+    if(candidates.length===0){
+      candidates=dirs.filter(d=>!isWallAt(wcol+d.dx,row+d.dy));
+    }
+    let target;
+    if(g.mode==='eyes'){
+      target={col:Math.floor(COLS/2),row:10};
+    } else if(g.mode==='frightened'){
+      // flee: pick direction maximizing distance from player, with randomness
+      let best=null,bestD=-1;
+      candidates.forEach(d=>{
+        const nc=wcol+d.dx, nr=row+d.dy;
+        const dist=Math.hypot(nc-cellOf(player.x,player.y).col, nr-cellOf(player.x,player.y).row) + Math.random()*2;
+        if(dist>bestD){bestD=dist;best=d;}
+      });
+      return best;
+    } else if(g.type==='chase'){
+      target=cellOf(player.x,player.y);
+    } else if(g.type==='ambush'){
+      const pc=cellOf(player.x,player.y);
+      target={col:pc.col+player.dir.dx*4, row:pc.row+player.dir.dy*4};
+    } else { // random
+      if(Math.random()<0.3){
+        if(g.name==='BANGAG') sfxGiggle();
+        return candidates[Math.floor(Math.random()*candidates.length)];
+      }
+      target=cellOf(player.x,player.y);
+    }
+    let best=null,bestD=Infinity;
+    candidates.forEach(d=>{
+      const nc=wcol+d.dx, nr=row+d.dy;
+      const dist=Math.hypot(nc-target.col, nr-target.row);
+      if(dist<bestD){bestD=dist;best=d;}
+    });
+    return best;
+  }
+
+  function updateGhosts(){
+    ghosts.forEach(g=>{
+      if(g.mode==='house'){
+        g.houseTimer--;
+        g.y += Math.sin(Date.now()/200)*0.3; // bob
+        if(g.houseTimer<=0){ g.mode='normal'; g.x=Math.floor(COLS/2)*CELL; g.y=9*CELL; g.dir={dx:0,dy:-1}; }
+        return;
+      }
+      if(aligned(g.x,g.y)){
+        const nd=chooseGhostDir(g);
+        if(nd) g.dir=nd;
+        const {col,row}=cellOf(g.x,g.y);
+        if(g.x<0) g.x=(COLS-1)*CELL; if(g.x>=W) g.x=0;
+        if(g.mode==='eyes' && row===10 && Math.abs(col-Math.floor(COLS/2))<=1){
+          g.mode='house'; g.houseTimer=40;
+        }
+      }
+      const sp=ghostSpeed(g);
+      g.x += g.dir.dx*sp; g.y += g.dir.dy*sp;
+    });
+  }
+
+  function checkCollisions(){
+    ghosts.forEach(g=>{
+      if(g.mode==='house') return;
+      const dist=Math.hypot(g.x-player.x, g.y-player.y);
+      if(dist < CELL*0.6){
+        if(g.mode==='frightened'){
+          eatCombo++; score += 200*Math.pow(2,Math.min(3,eatCombo-1));
+          g.mode='eyes'; sfxEatGhost();
+        } else if(g.mode==='normal'){
+          lives--; sfxHurt();
+          if(lives<=0){ gameOver=true; } else { resetPositions(); }
+        }
+      }
+    });
+  }
+
+  function updateFrighten(){
+    if(frightTimer>0){
+      frightTimer--;
+      if(frightTimer<=0){
+        ghosts.forEach(g=>{ if(g.mode==='frightened') g.mode='normal'; });
+      }
+    }
+  }
+
+  // ---------- drawing ----------
+  function drawMaze(){
+    ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        const v=maze[r][c];
+        const x=c*CELL,y=r*CELL;
+        if(v===0){
+          ctx.fillStyle='#0e1430';
+          ctx.fillRect(x,y,CELL,CELL);
+          ctx.strokeStyle='#3a5fd9';
+          ctx.lineWidth=1.5;
+          ctx.strokeRect(x+1.5,y+1.5,CELL-3,CELL-3);
+        } else if(v===1){
+          const bonus=bonusAt(r,c);
+          if(bonus){
+            ctx.fillStyle=BONUS_COLOR[bonus.name];
+            ctx.beginPath(); ctx.arc(x+CELL/2,y+CELL/2,7,0,Math.PI*2); ctx.fill();
+            ctx.fillStyle='#0a0a0a'; ctx.font='bold 9px monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
+            ctx.fillText(BONUS_LETTER[bonus.name], x+CELL/2, y+CELL/2+0.5);
+            ctx.textBaseline='alphabetic';
+          } else {
+            ctx.fillStyle = (r+c)%2===0 ? '#ff7ad9' : '#ffd23f';
+            ctx.beginPath(); ctx.arc(x+CELL/2,y+CELL/2,2.4,0,Math.PI*2); ctx.fill();
+          }
+        } else if(v===3){
+          const pulse = 3.5+Math.sin(Date.now()/120)*1.5;
+          ctx.fillStyle='#39ff14';
+          ctx.beginPath(); ctx.arc(x+CELL/2,y+CELL/2,pulse,0,Math.PI*2); ctx.fill();
+        }
+      }
+    }
+  }
+
+  function drawPlayer(){
+    ctx.save();
+    ctx.translate(player.x+CELL/2, player.y+CELL/2);
+    let angle=0;
+    if(player.dir.dx===1) angle=0;
+    else if(player.dir.dx===-1) angle=Math.PI;
+    else if(player.dir.dy===1) angle=Math.PI/2;
+    else if(player.dir.dy===-1) angle=-Math.PI/2;
+    ctx.rotate(angle);
+    const openness=Math.abs(Math.sin(player.mouth))*0.28+0.05;
+    ctx.fillStyle='#39ff14';
+    ctx.beginPath();
+    ctx.arc(0,0,CELL/2-1, openness*Math.PI, (2-openness)*Math.PI);
+    ctx.lineTo(0,0);
+    ctx.closePath();
+    ctx.fill();
+    if(player.punchFx>0){
+      ctx.strokeStyle='rgba(255,255,255,'+(player.punchFx/12)+')';
+      ctx.lineWidth=2.5;
+      ctx.beginPath(); ctx.arc(0,0, CELL*0.9 + (12-player.punchFx)*1.2, 0, Math.PI*2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawGhost(g){
+    if(g.mode==='house' && g.houseTimer>30) { /* still show */ }
+    ctx.save();
+    ctx.translate(g.x+CELL/2, g.y+CELL/2);
+    let color=g.color;
+    if(g.mode==='frightened'){
+      color = (frightTimer<100 && Math.floor(frightTimer/8)%2===0) ? '#fff' : '#2a2ad9';
+    } else if(g.mode==='eyes'){
+      color=null;
+    }
+    if(color){
+      ctx.fillStyle=color;
+      ctx.beginPath();
+      ctx.arc(0,-2,CELL/2-2,Math.PI,0);
+      ctx.lineTo(CELL/2-2, CELL/2-3);
+      for(let i=0;i<3;i++){
+        ctx.lineTo(CELL/2-2 - (i+0.5)*((CELL-4)/3), (i%2===0)? CELL/2-3 : CELL/2-8);
+      }
+      ctx.lineTo(-(CELL/2-2), CELL/2-3);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // eyes
+    const ex = g.dir.dx*2, ey=g.dir.dy*2;
+    ctx.fillStyle='#fff';
+    ctx.beginPath(); ctx.arc(-4+ex,-4+ey,3,0,Math.PI*2); ctx.arc(4+ex,-4+ey,3,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#123';
+    ctx.beginPath(); ctx.arc(-4+ex*1.6,-4+ey*1.6,1.4,0,Math.PI*2); ctx.arc(4+ex*1.6,-4+ey*1.6,1.4,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawEndOverlay(){
+    ctx.save();
+    ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(0,0,W,H);
+    ctx.textAlign='center'; ctx.fillStyle= win? '#39ff14':'#ff3b30';
+    ctx.font='bold 18px monospace';
+    ctx.fillText(win?'NATAPOS MO ANG LEVEL!':'NAUBUSAN NG BUHAY...', W/2,H/2-10);
+    ctx.fillStyle='#fff'; ctx.font='11px monospace';
+    ctx.fillText('SCORE: '+score, W/2,H/2+14);
+    ctx.fillText('Pindutin ang SIMULAN para maglaro ulit.', W/2,H/2+34);
+    ctx.restore();
+  }
+
+  function loop(){
+    if(started && !gameOver && !win){
+      updatePlayer();
+      updateGhosts();
+      checkCollisions();
+      updateFrighten();
+      updateFloats();
+      if(dotsLeft<=0){ if(!win) sfxWin(); win=true; }
+    }
+    ctx.clearRect(0,0,W,H);
+    if(started){
+      drawMaze();
+      ghosts.forEach(drawGhost);
+      drawPlayer();
+      drawFloats();
+      if(gameOver||win) drawEndOverlay();
+    } else {
+      ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#39ff14'; ctx.textAlign='center'; ctx.font='bold 14px monospace';
+      ctx.fillText('PINDUTIN ANG SIMULAN', W/2, H/2);
+    }
+    document.getElementById('scoreTxt').textContent=score;
+    document.getElementById('livesTxt').textContent='●●●'.slice(0,Math.max(0,lives));
+    document.getElementById('levelTxt').textContent=level;
+    requestAnimationFrame(loop);
+  }
+
+  document.getElementById('startBtn').addEventListener('click',()=>{
+    ensureAudio();
+    if(actx && actx.state==='suspended') actx.resume();
+    score=0; lives=3; level=1; gameOver=false; win=false;
+    floatTexts=[]; particles=[]; player.punchCd=0; player.punchFx=0;
+    newLevel();
+    started=true;
+  });
+
+  // touch D-pad
+  document.querySelectorAll('.dbtn').forEach(btn=>{
+    if(btn.id==='punchBtn') return;
+    const dx=parseInt(btn.dataset.dx,10), dy=parseInt(btn.dataset.dy,10);
+    const setIt=(e)=>{ e.preventDefault(); ensureAudio(); if(actx&&actx.state==='suspended')actx.resume(); player.nextDir={dx,dy}; };
+    btn.addEventListener('touchstart', setIt, {passive:false});
+    btn.addEventListener('mousedown', setIt);
+  });
+  const punchBtn=document.getElementById('punchBtn');
+  const doPunchTouch=(e)=>{ e.preventDefault(); ensureAudio(); if(actx&&actx.state==='suspended')actx.resume(); doPunch(); };
+  punchBtn.addEventListener('touchstart', doPunchTouch, {passive:false});
+  punchBtn.addEventListener('mousedown', doPunchTouch);
+
+  // swipe on canvas
+  let touchStartX=0, touchStartY=0;
+  canvas.addEventListener('touchstart', e=>{
+    const t=e.touches[0]; touchStartX=t.clientX; touchStartY=t.clientY;
+    ensureAudio(); if(actx&&actx.state==='suspended')actx.resume();
+  }, {passive:true});
+  canvas.addEventListener('touchmove', e=>{ e.preventDefault(); }, {passive:false});
+  canvas.addEventListener('touchend', e=>{
+    const t=e.changedTouches[0];
+    const dx=t.clientX-touchStartX, dy=t.clientY-touchStartY;
+    if(Math.abs(dx)<12 && Math.abs(dy)<12) return; // treat as tap, ignore
+    if(Math.abs(dx)>Math.abs(dy)) player.nextDir = dx>0 ? {dx:1,dy:0} : {dx:-1,dy:0};
+    else player.nextDir = dy>0 ? {dx:0,dy:1} : {dx:0,dy:-1};
+  }, {passive:true});
+
+  buildMaze();
+  loop();
+})();
+</script>
+</body>
+</html>
