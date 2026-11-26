@@ -2,687 +2,666 @@
 <html lang="tl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>LABAN SA TIWALI, LET'S GO!</title>
-<meta property="og:title" content="LABAN SA TIWALI, LET'S GO! — Ipaglaban ang Katotohanan">
-<meta property="og:description" content="Larong laban sa katiwalian. Maisug vs. Tongpats, Peke, at Bangag — takbuhin ang labirinto, ipaglaban ang katotohanan!">
-<meta property="og:image" content="https://cherokimali.github.io/laban-sa-tiwali/poster.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>LABAN SA TIWALI: ANG PAGLILITIS</title>
+<meta property="og:title" content="LABAN SA TIWALI: ANG PAGLILITIS — Bantayan. Alamin. Ipaglaban.">
+<meta property="og:description" content="Larong pang-edukasyon tungkol sa impeachment trial: takbuhin ang rekord, kilatisin ang totoo sa tsismis, at bilangin ang boto. Hindi ito hatol — ang Senado ang magpapasya.">
+<meta property="og:image" content="https://cherokimali.github.io/laban-sa-tiwali/poster-paglilitis.png">
 <meta property="og:url" content="https://cherokimali.github.io/laban-sa-tiwali/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="LABAN SA TIWALI, LET'S GO!">
-<meta name="twitter:image" content="https://cherokimali.github.io/laban-sa-tiwali/poster.png">
+<meta name="twitter:title" content="LABAN SA TIWALI: ANG PAGLILITIS">
+<meta name="twitter:image" content="https://cherokimali.github.io/laban-sa-tiwali/poster-paglilitis.png">
 <style>
   :root{
-    --bg-dark:#07070c;
-    --green:#39ff14;
-    --yellow:#39ff14;
-    --silver:#c9c9c9;
-    --red:#ff3b30;
-    --pink:#ff7ad9;
-    --cyan:#39e5ff;
-    --wall:#1c3fae;
+    --bg-dark:#07070c; --green:#39ff14; --green-dim:#1d8a0b; --silver:#c9c9c9;
+    --red:#ff3b30; --pink:#ff7ad9; --cyan:#39e5ff; --amber:#ffb000; --yellow:#ffd23f; --purple:#b06bff;
   }
   *{box-sizing:border-box;}
   html,body{
     margin:0;padding:0;min-height:100vh;
     background:radial-gradient(ellipse at 50% 0%, #10131a 0%, var(--bg-dark) 60%);
-    font-family:'Courier New', monospace;
-    color:var(--silver);
-    display:flex;align-items:center;justify-content:center;
-    overscroll-behavior:none;
-    touch-action:none;
+    font-family:'Courier New', monospace;color:var(--silver);
+    display:flex;overscroll-behavior:none;touch-action:manipulation;
   }
   .cabinet{
-    width:520px;max-width:96vw;
+    width:520px;max-width:96vw;margin:auto;
     background:linear-gradient(180deg,#1c1e26,#0c0d12 70%);
-    border:6px solid #000;border-radius:18px;
-    padding:16px 18px 20px;
+    border:6px solid #000;border-radius:18px;padding:14px 16px 16px;
     box-shadow:0 0 0 3px #2a2c36, 0 20px 60px rgba(0,0,0,.7);
   }
-  .marquee{text-align:center;padding:6px 6px 10px;}
-  .title{font-size:20px;font-weight:700;color:var(--yellow);letter-spacing:2px;
-    text-shadow:0 0 8px rgba(57,255,20,.5);}
-  .subtitle{font-size:10.5px;color:var(--cyan);margin-top:4px;letter-spacing:1px;}
-  .hud{display:flex;justify-content:space-between;padding:4px 4px 8px;font-size:12px;letter-spacing:1px;}
-  .hud b{color:var(--yellow);}
-  .screen-wrap{position:relative;border:8px solid #000;border-radius:6px;background:#000;
-    box-shadow:inset 0 0 30px rgba(0,0,0,.9);}
-  canvas{display:block;width:100%;image-rendering:pixelated;background:#000;}
-  .scanlines{pointer-events:none;position:absolute;inset:0;
-    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 2px,rgba(0,0,0,.16) 3px,rgba(0,0,0,0) 4px);
+  .marquee{text-align:center;padding:2px 6px 8px;}
+  .title{font-size:21px;font-weight:700;color:var(--green);letter-spacing:3px;text-shadow:0 0 8px rgba(57,255,20,.55);}
+  .subtitle{font-size:10.5px;color:var(--cyan);margin-top:4px;letter-spacing:1.5px;}
+  .hud{display:flex;justify-content:space-between;padding:2px 4px 6px;font-size:12px;letter-spacing:1px;}
+  .hud b{color:var(--green);}
+  .ticker{overflow:hidden;white-space:nowrap;border:1px solid #262830;background:#0a0b10;border-radius:4px;margin:0 0 8px;font-size:10px;color:var(--amber);padding:3px 0;}
+  .ticker span{display:inline-block;padding-left:100%;animation:tick 46s linear infinite;}
+  @keyframes tick{from{transform:translateX(0);}to{transform:translateX(-100%);}}
+  .screen-wrap{position:relative;border:8px solid #000;border-radius:6px;background:#000;box-shadow:inset 0 0 30px rgba(0,0,0,.9);}
+  canvas{display:block;width:100%;image-rendering:pixelated;background:#000;touch-action:none;}
+  .scanlines{pointer-events:none;position:absolute;inset:0;z-index:6;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 2px,rgba(0,0,0,.14) 3px,rgba(0,0,0,0) 4px);
     mix-blend-mode:multiply;}
-  .start-btn{display:block;margin:14px auto 0;padding:10px 26px;background:var(--yellow);
-    color:#062600;border:none;font-family:inherit;font-weight:700;font-size:13px;letter-spacing:2px;
-    border-radius:4px;cursor:pointer;box-shadow:0 4px 0 #1d8a0b,0 0 18px rgba(57,255,20,.35);}
-  .start-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d8a0b;}
-  .controls-panel{display:flex;justify-content:center;gap:18px;margin-top:12px;
-    padding:8px 10px;background:#0c0d12;border:2px solid #262830;border-radius:6px;font-size:11px;
-    color:#8a8ea0;letter-spacing:.5px;flex-wrap:wrap;}
-  .controls-panel b{color:var(--yellow);}
-  .controls-panel .k{display:inline-block;background:#1e2029;border:1px solid #3a3d4a;
-    border-bottom:2px solid #3a3d4a;border-radius:3px;padding:1px 6px;color:#fff;margin:0 2px;}
-  .footer-note{text-align:center;color:#4b4e58;font-size:10px;margin-top:10px;letter-spacing:.5px;}
-  .legend{display:flex;justify-content:center;gap:12px;margin-top:8px;font-size:9.5px;flex-wrap:wrap;}
-  .legend span{display:inline-flex;align-items:center;gap:4px;}
-  .swatch{width:9px;height:9px;border-radius:50%;display:inline-block;}
-  .dpad{
-    display:flex;flex-direction:column;align-items:center;gap:4px;
-    margin:14px auto 4px;user-select:none;-webkit-user-select:none;
-  }
-  .dmid{display:flex;gap:52px;}
-  .dbtn{
-    width:52px;height:52px;font-size:20px;
-    background:#1e2029;color:var(--yellow);
-    border:1px solid #3a3d4a;border-bottom:3px solid #3a3d4a;
-    border-radius:10px;
-    touch-action:none;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .dbtn:active{transform:translateY(2px);border-bottom-width:1px;background:#2a2d3a;}
-  @media (min-width:600px){ .dpad{ display:none; } }
-  @media (max-width:599px){
-    body{ padding-bottom:100px; } /* reserve space so the fixed pad never covers the canvas */
-    .legend{ display:none; }
-    .footer-note{ display:none; }
-    .marquee .subtitle{ display:none; }
-    .cabinet{ padding:10px 10px 14px; }
-    .title{ font-size:16px; }
-    .dpad{
-      position:fixed; left:0; right:0; bottom:0; z-index:40;
-      margin:0; padding:10px 10px 14px;
-      background:rgba(10,11,15,0.94);
-      border-top:2px solid #262830;
-      flex-direction:row; align-items:center; justify-content:center; gap:18px;
+  .overlay{position:absolute;inset:0;display:none;flex-direction:column;padding:10px;background:#030604;overflow-y:auto;z-index:5;}
+  .overlay.on{display:flex;}
+  .overlay.see{background:rgba(3,6,4,.5);}
+  .panel{margin:auto 0;width:100%;}
+  .panel h2{font-size:15px;color:var(--green);letter-spacing:1.5px;margin:0 0 6px;text-shadow:0 0 8px rgba(57,255,20,.4);}
+  .panel h1{font-size:24px;line-height:1.1;color:var(--green);letter-spacing:3px;margin:0;text-shadow:0 0 12px rgba(57,255,20,.6);text-align:center;}
+  .panel .tag{text-align:center;color:var(--cyan);font-size:11px;letter-spacing:2px;margin:6px 0 12px;}
+  .panel p{font-size:12px;line-height:1.5;margin:6px 0;color:#d8dccf;}
+  .panel p.src{font-size:10px;color:#7d8490;}
+  .panel p.fine{font-size:9.5px;color:#7d8490;line-height:1.45;text-align:center;}
+  .btn{display:block;width:100%;margin:10px 0 0;padding:11px 14px;background:var(--green);color:#062600;border:none;border-radius:6px;
+    font-family:inherit;font-weight:700;font-size:13px;letter-spacing:2px;cursor:pointer;box-shadow:0 4px 0 var(--green-dim),0 0 16px rgba(57,255,20,.3);}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-dim);}
+  .btn.alt{background:#1e2a34;color:#fff;box-shadow:0 4px 0 #0e1418;border:1px solid #3a4a58;}
+  .btn.pink{background:var(--pink);color:#2a0a22;box-shadow:0 4px 0 #a24b8b;}
+  .btn.small{font-size:11px;padding:8px 10px;}
+  .legend{display:grid;gap:5px;margin:8px 0;font-size:11px;}
+  .legend div{display:flex;align-items:center;gap:8px;}
+  .sw{width:11px;height:11px;border-radius:50%;flex:none;}
+  .qhead{display:flex;justify-content:space-between;font-size:11px;color:var(--cyan);letter-spacing:1.5px;}
+  .timer{height:8px;background:#10141a;border:1px solid #2a3340;border-radius:4px;overflow:hidden;margin:6px 0 10px;}
+  .timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--green-dim),var(--green));transition:width .1s linear;}
+  .qtext{font-size:14px;line-height:1.5;color:#fff;min-height:104px;margin:4px 0;}
+  .qtext.sm{font-size:12px;min-height:0;}
+  .qbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .opts .btn{margin:0;font-size:18px;}
+  .streak{text-align:center;font-size:10.5px;color:var(--amber);margin-top:8px;letter-spacing:1px;}
+  .verdict{font-size:17px;font-weight:700;letter-spacing:2px;margin-bottom:4px;}
+  .verdict.ok{color:var(--green);} .verdict.bad{color:var(--pink);}
+  .why{border-left:3px solid var(--cyan);padding-left:8px;}
+  .seats{width:100%;height:auto;display:block;margin:2px 0 4px;}
+  .seat{fill:#0b110c;stroke:#2f5d2a;stroke-width:1.4;transition:fill .25s, stroke .25s;}
+  .seat.able{fill:#15251a;stroke:#9be59b;}
+  .seat.out{fill:#090909;stroke:#3a3a3a;opacity:.55;}
+  .seat.yes{fill:var(--green);stroke:#e0ffd8;}
+  .srclist a{color:var(--cyan);font-size:11px;line-height:1.7;display:block;text-decoration:none;border-bottom:1px dotted #2a4350;}
+  .rank{font-size:16px;color:var(--yellow);text-align:center;margin:2px 0 8px;letter-spacing:1px;}
+  .scorebox{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:12px;margin:6px 0;}
+  .scorebox b{color:var(--green);text-align:right;}
+  .dpad{display:none;}
+  .footer-note{text-align:center;color:#555966;font-size:9.5px;margin-top:10px;letter-spacing:.4px;line-height:1.5;}
+  @media (pointer:coarse), (max-width:599px){
+    .cabinet[data-mode="stage1"]{margin-bottom:128px;}
+    .cabinet[data-mode="stage1"] .footer-note{display:none;}
+    .cabinet[data-mode="stage1"] .dpad{
+      display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;
+      justify-content:space-between;align-items:center;gap:12px;
+      padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+      background:rgba(10,11,15,.95);border-top:2px solid #262830;
     }
-    .dmid{ display:flex; flex-direction:column; gap:8px; }
-    .dpad .dup, .dpad .ddown{ order:initial; }
-    .dbtn{ width:46px; height:46px; font-size:17px; }
-    .punch-btn{ margin-top:0 !important; width:56px; height:56px; font-size:22px; }
   }
+  .arrows{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,50px);gap:6px;
+    grid-template-areas:". up ." "left down right";user-select:none;-webkit-user-select:none;}
+  .dbtn{font-size:18px;background:#1e2029;color:var(--green);border:1px solid #3a3d4a;border-bottom:3px solid #3a3d4a;border-radius:10px;
+    touch-action:none;-webkit-tap-highlight-color:transparent;}
+  .dbtn:active{transform:translateY(2px);border-bottom-width:1px;background:#2a2d3a;}
+  .up{grid-area:up;} .down{grid-area:down;} .left{grid-area:left;} .right{grid-area:right;}
+  .tutol{width:112px;height:104px;border-radius:50%;border:3px solid var(--green);background:radial-gradient(circle at 40% 30%,#1c4d12,#0b1f08);
+    color:var(--green);font-family:inherit;font-weight:700;font-size:15px;letter-spacing:1px;touch-action:none;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 0 18px rgba(57,255,20,.35);}
+  .tutol small{display:block;font-size:22px;margin-top:2px;}
+  .tutol:active{transform:scale(.95);background:#1c4d12;}
 </style>
 </head>
 <body>
-<div class="cabinet">
+<div class="cabinet" id="cabinet" data-mode="title">
   <div class="marquee">
-    <div class="title">LABAN SA TIWALI, LET'S GO!</div>
-    <div class="subtitle">LABANAN ANG TONGPATS, PEKE AT BANGAG — TAKBUHIN ANG LABIRINTO</div>
+    <div class="title">LABAN SA TIWALI</div>
+    <div class="subtitle">ANG PAGLILITIS • IMPEACHMENT EDITION</div>
   </div>
- 
   <div class="hud">
-    <div>SCORE: <b id="scoreTxt">0</b></div>
-    <div>BUHAY: <b id="livesTxt">●●●</b></div>
-    <div>LEVEL: <b id="levelTxt">1</b></div>
+    <div>SCORE <b id="scoreTxt">0</b></div>
+    <div>TIWALA <b id="livesTxt">—</b></div>
+    <div>YUGTO <b id="stageTxt">–</b></div>
   </div>
- 
+  <div class="ticker"><span>NGAYONG NOB. 26, 2026 — HINDI PA TAPOS ANG PAGLILITIS &nbsp;•&nbsp; Susunod na pagharap ng depensa: Dis. 1–4 &nbsp;•&nbsp; Target ng hatol: linggo ng Dis. 14–18 (maaaring umusad) &nbsp;•&nbsp; Ang Senado ang magpapasya — hindi ang larong ito &nbsp;•&nbsp; Pinagmulan: Manila Times, GMA News, Inquirer, Rappler, VERA Files &nbsp;•&nbsp;</span></div>
+
   <div class="screen-wrap">
     <canvas id="game" width="418" height="462"></canvas>
     <div class="scanlines"></div>
+    <div class="overlay on see" id="overlay"></div>
   </div>
- 
-  <button class="start-btn" id="startBtn">SIMULAN</button>
- 
-  <div class="controls-panel">
-    <div><b>Galaw:</b> <span class="k">←</span><span class="k">→</span><span class="k">↑</span><span class="k">↓</span> o <span class="k">WASD</span> — <b>Suntok:</b> <span class="k">SPACE</span> — o gamitin ang D-pad/👊 sa ibaba (mobile)</div>
-  </div>
- 
+
   <div class="dpad" id="dpad">
-    <button class="dbtn dup" data-dx="0" data-dy="-1">▲</button>
-    <div class="dmid">
-      <button class="dbtn dleft" data-dx="-1" data-dy="0">◀</button>
-      <button class="dbtn dright" data-dx="1" data-dy="0">▶</button>
+    <div class="arrows">
+      <button class="dbtn up" data-dx="0" data-dy="-1" aria-label="Taas">▲</button>
+      <button class="dbtn left" data-dx="-1" data-dy="0" aria-label="Kaliwa">◀</button>
+      <button class="dbtn down" data-dx="0" data-dy="1" aria-label="Baba">▼</button>
+      <button class="dbtn right" data-dx="1" data-dy="0" aria-label="Kanan">▶</button>
     </div>
-    <button class="dbtn ddown" data-dx="0" data-dy="1">▼</button>
-    <button class="dbtn punch-btn" id="punchBtn" style="margin-top:8px;">👊</button>
+    <button class="tutol" id="tutolBtn">TUTOL!<small>🔨</small></button>
   </div>
- 
-  <div class="legend">
-    <span><span class="swatch" style="background:#ff3b30"></span>Tongpats — direktang habol</span>
-    <span><span class="swatch" style="background:#ff7ad9"></span>Peke — umaabang sa dadaanan mo</span>
-    <span><span class="swatch" style="background:#b06bff"></span>Bangag — random-random ang galaw, may kilig na tunog</span>
-  </div>
-  <div class="footer-note">PROTOTYPE v0.3 — kunin ang T/P/B na icon para sa 2x/3x puntos. Pindutin ang SPACE (o 👊 sa telepono) para bugbugin ang multo nang harapan!</div>
+
+  <div class="footer-note">Larong pang-edukasyon at satira. Hindi ito hatol — ang Senado ang magpapasya. Kathang-isip ang mga balakid sa laro; walang totoong tao ang ginagawang kontrabida. Datos hanggang Nob. 26, 2026.</div>
 </div>
- 
+
 <script>
 (function(){
-  const canvas=document.getElementById('game'), ctx=canvas.getContext('2d');
-  const CELL=22, COLS=19, ROWS=21;
-  const TUNNEL_ROW=10;
-  const W=COLS*CELL, H=ROWS*CELL;
- 
-  // ---------- maze generation ----------
-  // 0=wall, 1=dot, 2=empty(no dot), 3=power pellet
-  let maze=[];
-  function buildMaze(){
-    maze=[];
-    for(let r=0;r<ROWS;r++){
-      const row=[];
-      for(let c=0;c<COLS;c++){
-        let v;
-        if(r===0||r===ROWS-1) v=0;
-        else if(c===0||c===COLS-1) v = (r===TUNNEL_ROW) ? 2 : 0;
-        else if(r%2===0 && c%2===0 && r!==TUNNEL_ROW) v=0;
-        else v=1;
-        row.push(v);
-      }
-      maze.push(row);
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var cabinet=$('cabinet'), canvas=$('game'), ctx=canvas.getContext('2d'), overlay=$('overlay');
+var CELL=22, COLS=19, ROWS=21, TUNNEL_ROW=10, W=COLS*CELL, H=ROWS*CELL;
+var SITE='https://cherokimali.github.io/laban-sa-tiwali/';
+
+var mode='title', score=0, lives=3, stageNo=0, tClock=0;
+var stageScore=[0,0,0], scoreAtStart=0;
+
+function setMode(m){ mode=m; cabinet.dataset.mode=m; updateHud(); }
+function updateHud(){
+  $('scoreTxt').textContent=score;
+  var inMaze=(mode==='stage1'||mode==='over1');
+  $('livesTxt').textContent= inMaze ? ('●●●'.slice(0,Math.max(0,lives))||'—') : '—';
+  $('stageTxt').textContent= stageNo ? (stageNo+'/3') : '–';
+}
+
+/* ---------------- sound (synthesized) ---------------- */
+var actx=null;
+function ensureAudio(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(actx&&actx.state==='suspended'){ try{actx.resume();}catch(e){} } }
+function tone(freq,dur,type,vol,delay,slideTo){
+  if(!actx) return; type=type||'sine'; vol=vol==null?0.14:vol; delay=delay||0;
+  var t0=actx.currentTime+delay, osc=actx.createOscillator(), gain=actx.createGain();
+  osc.type=type; osc.frequency.setValueAtTime(freq,t0);
+  if(slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo,t0+dur);
+  gain.gain.setValueAtTime(vol,t0); gain.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+  osc.connect(gain); gain.connect(actx.destination); osc.start(t0); osc.stop(t0+dur+0.02);
+}
+var waka=false;
+function sfxChomp(){ waka=!waka; tone(waka?260:200,0.06,'square',0.08); }
+function sfxPellet(){ tone(520,0.09,'square',0.12); tone(700,0.09,'square',0.1,0.09); }
+function sfxEat(){ tone(300,0.05,'square',0.13); tone(500,0.05,'square',0.13,0.05); tone(800,0.08,'square',0.13,0.1); }
+function sfxHurt(){ tone(180,0.25,'sawtooth',0.12,0,60); }
+function sfxWin(){ [523,659,784,1047].forEach(function(f,i){tone(f,0.15,'square',0.12,i*0.12);}); }
+function sfxBonus(m){ (m>=3?[440,660,880,1100]:[440,660,880]).forEach(function(f,i){tone(f,0.09,'square',0.11,i*0.06);}); }
+function sfxGavel(){ tone(150,0.09,'square',0.18); tone(70,0.14,'sawtooth',0.14,0.02,40); }
+function sfxWhiff(){ tone(220,0.05,'triangle',0.05); }
+function sfxDing(){ tone(1320,0.07,'triangle',0.08); tone(1760,0.09,'triangle',0.07,0.08); }
+function sfxRight(){ tone(660,0.08,'square',0.1); tone(990,0.12,'square',0.1,0.08); }
+function sfxWrong(){ tone(200,0.18,'sawtooth',0.1,0,110); }
+
+/* ---------------- shared chamber art ---------------- */
+var SEATS=(function(){
+  var arr=[]; [[10,70],[14,105]].forEach(function(p){ for(var i=0;i<p[0];i++){ arr.push({ang:Math.PI*(1-i/(p[0]-1)),r:p[1]}); } });
+  arr.sort(function(a,b){return (b.ang-a.ang)||(a.r-b.r);}); return arr;
+})();
+function drawChamber(){
+  ctx.fillStyle='#050805'; ctx.fillRect(0,0,W,H);
+  var cx=W/2, cy=H*0.64, lit=Math.floor(tClock/9)%34, count=Math.min(lit,24);
+  for(var i=0;i<SEATS.length;i++){
+    var s=SEATS[i], x=cx+Math.cos(s.ang)*s.r*1.7, y=cy-Math.sin(s.ang)*s.r*1.15;
+    ctx.beginPath(); ctx.arc(x,y,8,0,Math.PI*2);
+    if(i<count){ ctx.fillStyle='#39ff14'; ctx.globalAlpha=.85; ctx.fill(); ctx.globalAlpha=1; }
+    else { ctx.fillStyle='#0b110c'; ctx.fill(); ctx.strokeStyle='#2f5d2a'; ctx.lineWidth=1.5; ctx.stroke(); }
+  }
+  // podium + gavel
+  ctx.fillStyle='#0e1a10'; ctx.fillRect(cx-46,cy+26,92,46); ctx.strokeStyle='#39ff14'; ctx.lineWidth=2; ctx.strokeRect(cx-46,cy+26,92,46);
+  var swing=Math.max(0,Math.sin(tClock/26)); ctx.save(); ctx.translate(cx,cy+22); ctx.rotate(-0.7+swing*0.7);
+  ctx.fillStyle='#39ff14'; ctx.fillRect(-3,-30,6,32); ctx.fillRect(-14,-36,28,12); ctx.restore();
+  ctx.fillStyle='rgba(57,255,20,.18)'; ctx.font='bold 13px monospace'; ctx.textAlign='center'; ctx.fillText('SENADO • IMPEACHMENT COURT',cx,H-14);
+}
+
+/* ---------------- stage 1: maze ---------------- */
+var maze=[];
+function buildMaze(){
+  maze=[];
+  for(var r=0;r<ROWS;r++){ var row=[];
+    for(var c=0;c<COLS;c++){ var v;
+      if(r===0||r===ROWS-1) v=0;
+      else if(c===0||c===COLS-1) v=(r===TUNNEL_ROW)?2:0;
+      else if(r%2===0&&c%2===0&&r!==TUNNEL_ROW) v=0;
+      else v=1;
+      row.push(v);
+    } maze.push(row);
+  }
+  var m=Math.floor(COLS/2);
+  maze[9][m-1]=0; maze[9][m]=2; maze[9][m+1]=0;
+  maze[10][m-1]=2; maze[10][m]=2; maze[10][m+1]=2;
+  maze[11][m-1]=0; maze[11][m]=0; maze[11][m+1]=0;
+  maze[1][1]=3; maze[1][COLS-2]=3; maze[ROWS-2][1]=3; maze[ROWS-2][COLS-2]=3;
+}
+function isWallAt(col,row){
+  if(row===TUNNEL_ROW){ if(col<0) col=COLS-1; if(col>=COLS) col=0; }
+  if(row<0||row>=ROWS||col<0||col>=COLS) return true;
+  return maze[row][col]===0;
+}
+function wrapCol(col,row){ if(row===TUNNEL_ROW){ if(col<0) return COLS-1; if(col>=COLS) return 0; } return col; }
+
+var dotsLeft=0, frightTimer=0, eatCombo=0, floatTexts=[], particles=[];
+function addFloat(x,y,text,color){ floatTexts.push({x:x,y:y,text:text,color:color,life:50}); }
+function addParticles(x,y,color,n){ for(var i=0;i<n;i++) particles.push({x:x,y:y,vx:(Math.random()-0.5)*3.4,vy:-(Math.random()*2.6+0.6),life:22,color:color}); }
+function updateFloats(){
+  floatTexts.forEach(function(f){f.y-=0.7;f.life--;}); floatTexts=floatTexts.filter(function(f){return f.life>0;});
+  particles.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.12;p.life--;}); particles=particles.filter(function(p){return p.life>0;});
+}
+function drawFloats(){
+  floatTexts.forEach(function(f){ ctx.save(); ctx.globalAlpha=Math.min(1,f.life/24); ctx.fillStyle=f.color; ctx.textAlign='center'; ctx.font='bold 10px monospace'; ctx.fillText(f.text,f.x,f.y); ctx.restore(); });
+  particles.forEach(function(p){ ctx.fillStyle=p.color; ctx.globalAlpha=Math.max(0,p.life/22); ctx.fillRect(p.x,p.y,3,3); ctx.globalAlpha=1; });
+}
+
+var keys={};
+var player={x:9*CELL,y:18*CELL,dir:{dx:0,dy:0},nextDir:{dx:0,dy:0},speed:1.5,mouth:0,cd:0,fx:0};
+var HAZARDS=[
+  {name:'PEKE',   letter:'P', color:'#ff7ad9', type:'ambush', speed:1.08, taunt:'FACT-CHECKED!'},
+  {name:'ANTALA', letter:'A', color:'#ff9f1a', type:'chase',  speed:0.98, taunt:'TAPOS NA ANG ANTALA!'},
+  {name:'INGAY',  letter:'I', color:'#b06bff', type:'random', speed:1.08, taunt:'MUTE!'}
+];
+var ghosts=[];
+function resetGhosts(){
+  var m=Math.floor(COLS/2);
+  ghosts=HAZARDS.map(function(d,i){ return {name:d.name,letter:d.letter,color:d.color,type:d.type,taunt:d.taunt,speed:d.speed,
+    x:(m-1+i)*CELL,y:10*CELL,dir:{dx:0,dy:-1},mode:'house',houseTimer:i*90+60}; });
+}
+var BONUS_LAYOUT=[
+  {row:1,col:2,name:'TRANSCRIPT',mult:3},{row:1,col:16,name:'SUBPOENA',mult:3},{row:19,col:2,name:'RESOLUSYON',mult:3},{row:19,col:16,name:'TRANSCRIPT',mult:3},
+  {row:1,col:9,name:'SUBPOENA',mult:2},{row:19,col:9,name:'RESOLUSYON',mult:2},{row:7,col:4,name:'TRANSCRIPT',mult:2},{row:7,col:14,name:'SUBPOENA',mult:2},
+  {row:13,col:4,name:'RESOLUSYON',mult:2},{row:13,col:14,name:'TRANSCRIPT',mult:2}
+];
+var BONUS_COLOR={TRANSCRIPT:'#39e5ff',SUBPOENA:'#ffd23f',RESOLUSYON:'#ff9f1a'};
+var bonusSpots=[];
+function buildBonus(){ bonusSpots=BONUS_LAYOUT.filter(function(b){return maze[b.row]&&maze[b.row][b.col]===1;}).map(function(b){return {row:b.row,col:b.col,name:b.name,mult:b.mult,eaten:false};}); }
+function bonusAt(r,c){ for(var i=0;i<bonusSpots.length;i++){var b=bonusSpots[i]; if(!b.eaten&&b.row===r&&b.col===c) return b;} return null; }
+function countDots(){ var n=0; for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++) if(maze[r][c]===1||maze[r][c]===3) n++; return n; }
+function resetPositions(){ player.x=9*CELL; player.y=18*CELL; player.dir={dx:0,dy:0}; player.nextDir={dx:0,dy:0}; resetGhosts(); }
+function newMaze(){ buildMaze(); dotsLeft=countDots(); buildBonus(); resetPositions(); frightTimer=0; eatCombo=0; floatTexts=[]; particles=[]; player.cd=0; player.fx=0; }
+function aligned(x,y){ return Math.abs(x-Math.round(x/CELL)*CELL)<0.6 && Math.abs(y-Math.round(y/CELL)*CELL)<0.6; }
+function cellOf(x,y){ return {col:Math.round(x/CELL),row:Math.round(y/CELL)}; }
+
+function updatePlayer(){
+  var dx=0,dy=0;
+  if(keys.ArrowLeft||keys.KeyA){dx=-1;} else if(keys.ArrowRight||keys.KeyD){dx=1;} else if(keys.ArrowUp||keys.KeyW){dy=-1;} else if(keys.ArrowDown||keys.KeyS){dy=1;}
+  if(dx||dy) player.nextDir={dx:dx,dy:dy};
+  if(aligned(player.x,player.y)){
+    var c=cellOf(player.x,player.y), row=c.row, wcol=wrapCol(c.col,row);
+    if(player.x<0) player.x=(COLS-1)*CELL; if(player.x>=W) player.x=0;
+    if(!isWallAt(wcol+player.nextDir.dx,row+player.nextDir.dy)) player.dir=player.nextDir;
+    else if(isWallAt(wcol+player.dir.dx,row+player.dir.dy)) player.dir={dx:0,dy:0};
+    var cell=maze[row][wcol];
+    if(cell===1){
+      maze[row][wcol]=2; dotsLeft--;
+      var b=bonusAt(row,wcol);
+      if(b){ b.eaten=true; var pts=10*b.mult; score+=pts; addFloat(player.x+CELL/2,player.y-6,b.name+' x'+b.mult+'! +'+pts,BONUS_COLOR[b.name]); addParticles(player.x+CELL/2,player.y+CELL/2,BONUS_COLOR[b.name],10); sfxBonus(b.mult); }
+      else { score+=10; sfxChomp(); }
+    } else if(cell===3){
+      maze[row][wcol]=2; score+=50; dotsLeft--; frightTimer=420; eatCombo=0; sfxPellet();
+      addFloat(player.x+CELL/2,player.y-6,'RESIBO MO?','#39ff14');
+      ghosts.forEach(function(g){ if(g.mode==='normal') g.mode='frightened'; });
     }
-    // ghost house (center)
-    const midC = Math.floor(COLS/2); // 9
-    maze[9][midC-1]=0; maze[9][midC]=2; maze[9][midC+1]=0; // gate at midC
-    maze[10][midC-1]=2; maze[10][midC]=2; maze[10][midC+1]=2; // interior
-    maze[11][midC-1]=0; maze[11][midC]=0; maze[11][midC+1]=0; // floor sealed
- 
-    // power pellets at corners
-    maze[1][1]=3; maze[1][COLS-2]=3; maze[ROWS-2][1]=3; maze[ROWS-2][COLS-2]=3;
   }
- 
-  function isWallAt(col,row){
-    if(row===TUNNEL_ROW){
-      if(col<0) col=COLS-1;
-      if(col>=COLS) col=0;
+  player.x+=player.dir.dx*player.speed; player.y+=player.dir.dy*player.speed; player.mouth+=0.3;
+  if(player.cd>0) player.cd--; if(player.fx>0) player.fx--;
+}
+function doPunch(){
+  if(mode!=='stage1'||player.cd>0) return;
+  ensureAudio(); player.cd=26; player.fx=12; var hit=false;
+  ghosts.forEach(function(g){
+    if(g.mode==='house'||g.mode==='eyes') return;
+    if(Math.hypot(g.x-player.x,g.y-player.y)<CELL*1.15){
+      hit=true;
+      if(g.mode==='frightened'){ eatCombo++; score+=200*Math.pow(2,Math.min(3,eatCombo-1)); } else { score+=150; }
+      g.mode='eyes'; addFloat(g.x+CELL/2,g.y-8,'SUSTAINED!',g.color); addParticles(g.x+CELL/2,g.y+CELL/2,g.color,12);
     }
-    if(row<0||row>=ROWS||col<0||col>=COLS) return true;
-    return maze[row][col]===0;
-  }
-  function wrapCol(col,row){
-    if(row===TUNNEL_ROW){
-      if(col<0) return COLS-1;
-      if(col>=COLS) return 0;
-    }
-    return col;
-  }
- 
-  // ---------- sound (synthesized, no files needed) ----------
-  let actx=null;
-  function ensureAudio(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } }
-  function tone(freq,dur,type='sine',vol=0.14,delay=0,slideTo=null){
-    if(!actx) return;
-    const t0=actx.currentTime+delay;
-    const osc=actx.createOscillator(), gain=actx.createGain();
-    osc.type=type; osc.frequency.setValueAtTime(freq,t0);
-    if(slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0+dur);
-    gain.gain.setValueAtTime(vol,t0);
-    gain.gain.exponentialRampToValueAtTime(0.001, t0+dur);
-    osc.connect(gain); gain.connect(actx.destination);
-    osc.start(t0); osc.stop(t0+dur+0.02);
-  }
-  let wakaToggle=false;
-  function sfxChomp(){ wakaToggle=!wakaToggle; tone(wakaToggle?260:200, 0.06, 'square', 0.08); }
-  function sfxPellet(){ tone(520,0.09,'square',0.12); tone(700,0.09,'square',0.1,0.09); }
-  function sfxEatGhost(){ tone(300,0.05,'square',0.13); tone(500,0.05,'square',0.13,0.05); tone(800,0.08,'square',0.13,0.1); }
-  function sfxHurt(){ tone(180,0.25,'sawtooth',0.12,0,60); }
-  function sfxWin(){ [523,659,784,1047].forEach((f,i)=>tone(f,0.15,'square',0.12,i*0.12)); }
-  function sfxBonus(mult){
-    const notes = mult>=3 ? [440,660,880,1100] : [440,660,880];
-    notes.forEach((f,i)=>tone(f,0.09,'square',0.11,i*0.06));
-  }
-  function sfxPunch(){ tone(140,0.06,'square',0.16); tone(90,0.09,'sawtooth',0.12,0.03); }
-  function sfxWhiff(){ tone(220,0.05,'triangle',0.05); }
-  // BANGAG's cute giggle: a quick wobbly pitch bounce
-  function sfxGiggle(){
-    if(!actx) return;
-    const t0=actx.currentTime;
-    const osc=actx.createOscillator(), gain=actx.createGain();
-    osc.type='triangle';
-    osc.frequency.setValueAtTime(440,t0);
-    for(let i=0;i<4;i++){
-      osc.frequency.setValueAtTime(440 + (i%2===0?120:-40), t0+i*0.045);
-    }
-    gain.gain.setValueAtTime(0.09,t0);
-    gain.gain.exponentialRampToValueAtTime(0.001,t0+0.22);
-    osc.connect(gain); gain.connect(actx.destination);
-    osc.start(t0); osc.stop(t0+0.24);
-  }
- 
- 
-  let started=false, gameOver=false, win=false;
-  let score=0, lives=3, level=1;
-  let dotsLeft=0;
-  let frightTimer=0, eatCombo=0;
-  let floatTexts=[], particles=[];
-  function addFloat(x,y,text,color){ floatTexts.push({x,y,text,color,life:50}); }
-  function addParticles(x,y,color,n){
-    for(let i=0;i<n;i++) particles.push({x,y,vx:(Math.random()-0.5)*3.4,vy:-(Math.random()*2.6+0.6),life:22,color});
-  }
-  function updateFloats(){
-    floatTexts.forEach(f=>{ f.y-=0.7; f.life--; });
-    floatTexts=floatTexts.filter(f=>f.life>0);
-    particles.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=0.12; p.life--; });
-    particles=particles.filter(p=>p.life>0);
-  }
-  function drawFloats(){
-    floatTexts.forEach(f=>{
-      ctx.save(); ctx.globalAlpha=Math.min(1,f.life/24); ctx.fillStyle=f.color;
-      ctx.textAlign='center'; ctx.font='bold 10px monospace';
-      ctx.fillText(f.text, f.x, f.y);
-      ctx.restore();
-    });
-    particles.forEach(p=>{
-      ctx.fillStyle=p.color; ctx.globalAlpha=Math.max(0,p.life/22);
-      ctx.fillRect(p.x,p.y,3,3); ctx.globalAlpha=1;
-    });
-  }
-  const keys={};
-  window.addEventListener('keydown',e=>{
-    if(e.code==='Space'){
-      if(!keys['Space']) doPunch();
-      keys['Space']=true; e.preventDefault(); return;
-    }
-    keys[e.code]=true;
-    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code)) e.preventDefault();
   });
-  window.addEventListener('keyup',e=>keys[e.code]=false);
- 
-  const player={
-    x:9*CELL, y:18*CELL, dir:{dx:0,dy:0}, nextDir:{dx:0,dy:0}, speed:1.5, mouth:0, punchCd:0, punchFx:0
-  };
- 
-  const GHOST_DEFS=[
-    {name:'TONGPATS', color:'#ff3b30', type:'chase'},
-    {name:'PEKE', color:'#ff7ad9', type:'ambush'},
-    {name:'BANGAG', color:'#b06bff', type:'random'}
-  ];
-  let ghosts=[];
-  function resetGhosts(){
-    const midC=Math.floor(COLS/2);
-    ghosts=GHOST_DEFS.map((def,i)=>({
-      ...def,
-      x:(midC-1+i)*CELL, y:10*CELL,
-      dir:{dx:0,dy:-1},
-      mode:'house', // house -> normal -> frightened -> eyes
-      houseTimer: i*90 + 60,
-      speed:1.08
-    }));
-  }
- 
-  // ---------- bonus collectibles: TONGPATS / PEKE / BANGAG icons scattered on top of dots ----------
-  // Rows are all odd so they're guaranteed open paths regardless of the maze's pillar pattern.
-  const BONUS_LAYOUT=[
-    {row:1, col:2,  name:'TONGPATS', mult:3},
-    {row:1, col:16, name:'BANGAG',   mult:3},
-    {row:19,col:2,  name:'BANGAG',   mult:3},
-    {row:19,col:16, name:'PEKE',     mult:3},
-    {row:1, col:9,  name:'PEKE',     mult:2},
-    {row:19,col:9,  name:'TONGPATS', mult:2},
-    {row:7, col:4,  name:'PEKE',     mult:2},
-    {row:7, col:14, name:'TONGPATS', mult:2},
-    {row:13,col:4,  name:'BANGAG',   mult:2},
-    {row:13,col:14, name:'PEKE',     mult:2}
-  ];
-  const BONUS_COLOR={TONGPATS:'#ff3b30', PEKE:'#ff7ad9', BANGAG:'#b06bff'};
-  const BONUS_LETTER={TONGPATS:'T', PEKE:'P', BANGAG:'B'};
-  let bonusSpots=[];
-  function buildBonusSpots(){
-    bonusSpots = BONUS_LAYOUT
-      .filter(b=> maze[b.row] && maze[b.row][b.col]===1)
-      .map(b=>({...b, eaten:false}));
-  }
-  function bonusAt(row,col){
-    return bonusSpots.find(b=>!b.eaten && b.row===row && b.col===col) || null;
-  }
- 
-  function countDots(){
-    let n=0;
-    for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) if(maze[r][c]===1||maze[r][c]===3) n++;
-    return n;
-  }
- 
-  function resetPositions(){
-    player.x=9*CELL; player.y=18*CELL; player.dir={dx:0,dy:0}; player.nextDir={dx:0,dy:0};
-    resetGhosts();
-  }
- 
-  function newLevel(){
-    buildMaze();
-    dotsLeft=countDots();
-    buildBonusSpots();
-    resetPositions();
-    frightTimer=0; eatCombo=0;
-  }
- 
-  function aligned(x,y){
-    return Math.abs(x - Math.round(x/CELL)*CELL) < 0.6 && Math.abs(y - Math.round(y/CELL)*CELL) < 0.6;
-  }
-  function cellOf(x,y){ return {col:Math.round(x/CELL), row:Math.round(y/CELL)}; }
- 
-  // ---------- update ----------
-  function updatePlayer(){
-    let dx=0,dy=0;
-    if(keys['ArrowLeft']||keys['KeyA']){dx=-1;dy=0;}
-    else if(keys['ArrowRight']||keys['KeyD']){dx=1;dy=0;}
-    else if(keys['ArrowUp']||keys['KeyW']){dx=0;dy=-1;}
-    else if(keys['ArrowDown']||keys['KeyS']){dx=0;dy=1;}
-    if(dx!==0||dy!==0) player.nextDir={dx,dy};
- 
-    if(aligned(player.x,player.y)){
-      const {col,row}=cellOf(player.x,player.y);
-      const wcol = wrapCol(col,row);
-      if(player.x<0) player.x = (COLS-1)*CELL;
-      if(player.x>=W) player.x = 0;
- 
-      if(!isWallAt(wcol+player.nextDir.dx, row+player.nextDir.dy)){
-        player.dir=player.nextDir;
-      } else if(isWallAt(wcol+player.dir.dx,row+player.dir.dy)){
-        player.dir={dx:0,dy:0};
-      }
-      // eat
-      const cell=maze[row][wcol];
-      if(cell===1){
-        maze[row][wcol]=2; dotsLeft--;
-        const bonus=bonusAt(row,wcol);
-        if(bonus){
-          bonus.eaten=true;
-          const pts=10*bonus.mult;
-          score+=pts;
-          addFloat(player.x, player.y-24, bonus.name+' x'+bonus.mult+'! +'+pts, BONUS_COLOR[bonus.name]);
-          addParticles(player.x, player.y, BONUS_COLOR[bonus.name], 10);
-          sfxBonus(bonus.mult);
-        } else {
-          score+=10; sfxChomp();
-        }
-      } else if(cell===3){
-        maze[row][wcol]=2; score+=50; dotsLeft--;
-        frightTimer=420; eatCombo=0; sfxPellet();
-        ghosts.forEach(g=>{ if(g.mode==='normal') g.mode='frightened'; });
-      }
+  if(hit) sfxGavel(); else { sfxWhiff(); addFloat(player.x+CELL/2,player.y-8,'overruled...','#8a8fa0'); }
+}
+function ghostSpeed(g){ return g.mode==='eyes'?2.6:(g.mode==='frightened'?0.7:g.speed); }
+function chooseGhostDir(g){
+  var c=cellOf(g.x,g.y), row=c.row, wcol=wrapCol(c.col,row);
+  var dirs=[{dx:1,dy:0},{dx:-1,dy:0},{dx:0,dy:1},{dx:0,dy:-1}];
+  var cand=dirs.filter(function(d){ if(d.dx===-g.dir.dx&&d.dy===-g.dir.dy&&(g.dir.dx||g.dir.dy)) return false; return !isWallAt(wcol+d.dx,row+d.dy); });
+  if(!cand.length) cand=dirs.filter(function(d){return !isWallAt(wcol+d.dx,row+d.dy);});
+  var pc=cellOf(player.x,player.y), target, best=null, bd;
+  if(g.mode==='eyes') target={col:Math.floor(COLS/2),row:10};
+  else if(g.mode==='frightened'){ bd=-1; cand.forEach(function(d){ var dist=Math.hypot(wcol+d.dx-pc.col,row+d.dy-pc.row)+Math.random()*2; if(dist>bd){bd=dist;best=d;} }); return best; }
+  else if(g.type==='chase') target=pc;
+  else if(g.type==='ambush') target={col:pc.col+player.dir.dx*4,row:pc.row+player.dir.dy*4};
+  else { if(Math.random()<0.3){ if(g.name==='INGAY') sfxDing(); return cand[Math.floor(Math.random()*cand.length)]; } target=pc; }
+  bd=Infinity; cand.forEach(function(d){ var dist=Math.hypot(wcol+d.dx-target.col,row+d.dy-target.row); if(dist<bd){bd=dist;best=d;} });
+  return best;
+}
+function updateGhosts(){
+  ghosts.forEach(function(g){
+    if(g.mode==='house'){ g.houseTimer--; g.y+=Math.sin(Date.now()/200)*0.3; if(g.houseTimer<=0){ g.mode='normal'; g.x=Math.floor(COLS/2)*CELL; g.y=9*CELL; g.dir={dx:0,dy:-1}; } return; }
+    if(aligned(g.x,g.y)){
+      var nd=chooseGhostDir(g); if(nd) g.dir=nd;
+      var c=cellOf(g.x,g.y);
+      if(g.x<0) g.x=(COLS-1)*CELL; if(g.x>=W) g.x=0;
+      if(g.mode==='eyes'&&c.row===10&&Math.abs(c.col-Math.floor(COLS/2))<=1){ g.mode='house'; g.houseTimer=40; }
     }
-    player.x += player.dir.dx*player.speed;
-    player.y += player.dir.dy*player.speed;
-    player.mouth += 0.3;
-    if(player.punchCd>0) player.punchCd--;
-    if(player.punchFx>0) player.punchFx--;
-  }
- 
-  function doPunch(){
-    if(!started || gameOver || win) return;
-    if(player.punchCd>0) return;
-    player.punchCd=26;
-    player.punchFx=12;
-    let hitAny=false;
-    ghosts.forEach(g=>{
-      if(g.mode==='house'||g.mode==='eyes') return;
-      const dist=Math.hypot(g.x-player.x, g.y-player.y);
-      if(dist < CELL*1.15){
-        hitAny=true;
-        if(g.mode==='frightened'){
-          eatCombo++; score += 200*Math.pow(2,Math.min(3,eatCombo-1));
-        } else {
-          score += 150; // fighting a normal ghost head-on pays out less than a proper audit (pellet) combo
-        }
-        g.mode='eyes';
-        addFloat(g.x, g.y-20, 'BAGSAK!', BONUS_COLOR[g.name] || '#39ff14');
-        addParticles(g.x, g.y, g.color, 12);
-      }
-    });
-    if(hitAny) sfxPunch(); else sfxWhiff();
-  }
- 
-  function ghostSpeed(g){
-    if(g.mode==='eyes') return 2.6;
-    if(g.mode==='frightened') return 0.7;
-    return g.speed;
-  }
- 
-  function chooseGhostDir(g){
-    const {col,row}=cellOf(g.x,g.y);
-    const wcol=wrapCol(col,row);
-    const dirs=[{dx:1,dy:0},{dx:-1,dy:0},{dx:0,dy:1},{dx:0,dy:-1}];
-    let candidates=dirs.filter(d=>{
-      if(d.dx===-g.dir.dx && d.dy===-g.dir.dy && (g.dir.dx||g.dir.dy)) return false; // no reverse
-      return !isWallAt(wcol+d.dx,row+d.dy);
-    });
-    if(candidates.length===0){
-      candidates=dirs.filter(d=>!isWallAt(wcol+d.dx,row+d.dy));
-    }
-    let target;
-    if(g.mode==='eyes'){
-      target={col:Math.floor(COLS/2),row:10};
-    } else if(g.mode==='frightened'){
-      // flee: pick direction maximizing distance from player, with randomness
-      let best=null,bestD=-1;
-      candidates.forEach(d=>{
-        const nc=wcol+d.dx, nr=row+d.dy;
-        const dist=Math.hypot(nc-cellOf(player.x,player.y).col, nr-cellOf(player.x,player.y).row) + Math.random()*2;
-        if(dist>bestD){bestD=dist;best=d;}
-      });
-      return best;
-    } else if(g.type==='chase'){
-      target=cellOf(player.x,player.y);
-    } else if(g.type==='ambush'){
-      const pc=cellOf(player.x,player.y);
-      target={col:pc.col+player.dir.dx*4, row:pc.row+player.dir.dy*4};
-    } else { // random
-      if(Math.random()<0.3){
-        if(g.name==='BANGAG') sfxGiggle();
-        return candidates[Math.floor(Math.random()*candidates.length)];
-      }
-      target=cellOf(player.x,player.y);
-    }
-    let best=null,bestD=Infinity;
-    candidates.forEach(d=>{
-      const nc=wcol+d.dx, nr=row+d.dy;
-      const dist=Math.hypot(nc-target.col, nr-target.row);
-      if(dist<bestD){bestD=dist;best=d;}
-    });
-    return best;
-  }
- 
-  function updateGhosts(){
-    ghosts.forEach(g=>{
-      if(g.mode==='house'){
-        g.houseTimer--;
-        g.y += Math.sin(Date.now()/200)*0.3; // bob
-        if(g.houseTimer<=0){ g.mode='normal'; g.x=Math.floor(COLS/2)*CELL; g.y=9*CELL; g.dir={dx:0,dy:-1}; }
-        return;
-      }
-      if(aligned(g.x,g.y)){
-        const nd=chooseGhostDir(g);
-        if(nd) g.dir=nd;
-        const {col,row}=cellOf(g.x,g.y);
-        if(g.x<0) g.x=(COLS-1)*CELL; if(g.x>=W) g.x=0;
-        if(g.mode==='eyes' && row===10 && Math.abs(col-Math.floor(COLS/2))<=1){
-          g.mode='house'; g.houseTimer=40;
-        }
-      }
-      const sp=ghostSpeed(g);
-      g.x += g.dir.dx*sp; g.y += g.dir.dy*sp;
-    });
-  }
- 
-  function checkCollisions(){
-    ghosts.forEach(g=>{
-      if(g.mode==='house') return;
-      const dist=Math.hypot(g.x-player.x, g.y-player.y);
-      if(dist < CELL*0.6){
-        if(g.mode==='frightened'){
-          eatCombo++; score += 200*Math.pow(2,Math.min(3,eatCombo-1));
-          g.mode='eyes'; sfxEatGhost();
-        } else if(g.mode==='normal'){
-          lives--; sfxHurt();
-          if(lives<=0){ gameOver=true; } else { resetPositions(); }
-        }
-      }
-    });
-  }
- 
-  function updateFrighten(){
-    if(frightTimer>0){
-      frightTimer--;
-      if(frightTimer<=0){
-        ghosts.forEach(g=>{ if(g.mode==='frightened') g.mode='normal'; });
-      }
-    }
-  }
- 
-  // ---------- drawing ----------
-  function drawMaze(){
-    ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
-    for(let r=0;r<ROWS;r++){
-      for(let c=0;c<COLS;c++){
-        const v=maze[r][c];
-        const x=c*CELL,y=r*CELL;
-        if(v===0){
-          ctx.fillStyle='#0e1430';
-          ctx.fillRect(x,y,CELL,CELL);
-          ctx.strokeStyle='#3a5fd9';
-          ctx.lineWidth=1.5;
-          ctx.strokeRect(x+1.5,y+1.5,CELL-3,CELL-3);
-        } else if(v===1){
-          const bonus=bonusAt(r,c);
-          if(bonus){
-            ctx.fillStyle=BONUS_COLOR[bonus.name];
-            ctx.beginPath(); ctx.arc(x+CELL/2,y+CELL/2,7,0,Math.PI*2); ctx.fill();
-            ctx.fillStyle='#0a0a0a'; ctx.font='bold 9px monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
-            ctx.fillText(BONUS_LETTER[bonus.name], x+CELL/2, y+CELL/2+0.5);
-            ctx.textBaseline='alphabetic';
-          } else {
-            ctx.fillStyle = (r+c)%2===0 ? '#ff7ad9' : '#ffd23f';
-            ctx.beginPath(); ctx.arc(x+CELL/2,y+CELL/2,2.4,0,Math.PI*2); ctx.fill();
-          }
-        } else if(v===3){
-          const pulse = 3.5+Math.sin(Date.now()/120)*1.5;
-          ctx.fillStyle='#39ff14';
-          ctx.beginPath(); ctx.arc(x+CELL/2,y+CELL/2,pulse,0,Math.PI*2); ctx.fill();
-        }
-      }
-    }
-  }
- 
-  function drawPlayer(){
-    ctx.save();
-    ctx.translate(player.x+CELL/2, player.y+CELL/2);
-    let angle=0;
-    if(player.dir.dx===1) angle=0;
-    else if(player.dir.dx===-1) angle=Math.PI;
-    else if(player.dir.dy===1) angle=Math.PI/2;
-    else if(player.dir.dy===-1) angle=-Math.PI/2;
-    ctx.rotate(angle);
-    const openness=Math.abs(Math.sin(player.mouth))*0.28+0.05;
-    ctx.fillStyle='#39ff14';
-    ctx.beginPath();
-    ctx.arc(0,0,CELL/2-1, openness*Math.PI, (2-openness)*Math.PI);
-    ctx.lineTo(0,0);
-    ctx.closePath();
-    ctx.fill();
-    if(player.punchFx>0){
-      ctx.strokeStyle='rgba(255,255,255,'+(player.punchFx/12)+')';
-      ctx.lineWidth=2.5;
-      ctx.beginPath(); ctx.arc(0,0, CELL*0.9 + (12-player.punchFx)*1.2, 0, Math.PI*2); ctx.stroke();
-    }
-    ctx.restore();
-  }
- 
-  function drawGhost(g){
-    if(g.mode==='house' && g.houseTimer>30) { /* still show */ }
-    ctx.save();
-    ctx.translate(g.x+CELL/2, g.y+CELL/2);
-    let color=g.color;
-    if(g.mode==='frightened'){
-      color = (frightTimer<100 && Math.floor(frightTimer/8)%2===0) ? '#fff' : '#2a2ad9';
-    } else if(g.mode==='eyes'){
-      color=null;
-    }
-    if(color){
-      ctx.fillStyle=color;
-      ctx.beginPath();
-      ctx.arc(0,-2,CELL/2-2,Math.PI,0);
-      ctx.lineTo(CELL/2-2, CELL/2-3);
-      for(let i=0;i<3;i++){
-        ctx.lineTo(CELL/2-2 - (i+0.5)*((CELL-4)/3), (i%2===0)? CELL/2-3 : CELL/2-8);
-      }
-      ctx.lineTo(-(CELL/2-2), CELL/2-3);
-      ctx.closePath();
-      ctx.fill();
-    }
-    // eyes
-    const ex = g.dir.dx*2, ey=g.dir.dy*2;
-    ctx.fillStyle='#fff';
-    ctx.beginPath(); ctx.arc(-4+ex,-4+ey,3,0,Math.PI*2); ctx.arc(4+ex,-4+ey,3,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#123';
-    ctx.beginPath(); ctx.arc(-4+ex*1.6,-4+ey*1.6,1.4,0,Math.PI*2); ctx.arc(4+ex*1.6,-4+ey*1.6,1.4,0,Math.PI*2); ctx.fill();
-    ctx.restore();
-  }
- 
-  function drawEndOverlay(){
-    ctx.save();
-    ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(0,0,W,H);
-    ctx.textAlign='center'; ctx.fillStyle= win? '#39ff14':'#ff3b30';
-    ctx.font='bold 18px monospace';
-    ctx.fillText(win?'NATAPOS MO ANG LEVEL!':'NAUBUSAN NG BUHAY...', W/2,H/2-10);
-    ctx.fillStyle='#fff'; ctx.font='11px monospace';
-    ctx.fillText('SCORE: '+score, W/2,H/2+14);
-    ctx.fillText('Pindutin ang SIMULAN para maglaro ulit.', W/2,H/2+34);
-    ctx.restore();
-  }
- 
-  function loop(){
-    if(started && !gameOver && !win){
-      updatePlayer();
-      updateGhosts();
-      checkCollisions();
-      updateFrighten();
-      updateFloats();
-      if(dotsLeft<=0){ if(!win) sfxWin(); win=true; }
-    }
-    ctx.clearRect(0,0,W,H);
-    if(started){
-      drawMaze();
-      ghosts.forEach(drawGhost);
-      drawPlayer();
-      drawFloats();
-      if(gameOver||win) drawEndOverlay();
-    } else {
-      ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
-      ctx.fillStyle='#39ff14'; ctx.textAlign='center'; ctx.font='bold 14px monospace';
-      ctx.fillText('PINDUTIN ANG SIMULAN', W/2, H/2);
-    }
-    document.getElementById('scoreTxt').textContent=score;
-    document.getElementById('livesTxt').textContent='●●●'.slice(0,Math.max(0,lives));
-    document.getElementById('levelTxt').textContent=level;
-    requestAnimationFrame(loop);
-  }
- 
-  document.getElementById('startBtn').addEventListener('click',()=>{
-    ensureAudio();
-    if(actx && actx.state==='suspended') actx.resume();
-    score=0; lives=3; level=1; gameOver=false; win=false;
-    floatTexts=[]; particles=[]; player.punchCd=0; player.punchFx=0;
-    newLevel();
-    started=true;
+    var sp=ghostSpeed(g); g.x+=g.dir.dx*sp; g.y+=g.dir.dy*sp;
   });
- 
-  // touch D-pad
-  document.querySelectorAll('.dbtn').forEach(btn=>{
-    if(btn.id==='punchBtn') return;
-    const dx=parseInt(btn.dataset.dx,10), dy=parseInt(btn.dataset.dy,10);
-    const setIt=(e)=>{ e.preventDefault(); ensureAudio(); if(actx&&actx.state==='suspended')actx.resume(); player.nextDir={dx,dy}; };
-    btn.addEventListener('touchstart', setIt, {passive:false});
-    btn.addEventListener('mousedown', setIt);
+}
+function checkCollisions(){
+  ghosts.forEach(function(g){
+    if(g.mode==='house') return;
+    if(Math.hypot(g.x-player.x,g.y-player.y)<CELL*0.6){
+      if(g.mode==='frightened'){ eatCombo++; score+=200*Math.pow(2,Math.min(3,eatCombo-1)); g.mode='eyes'; sfxEat(); addFloat(g.x+CELL/2,g.y-8,g.taunt,g.color); }
+      else if(g.mode==='normal'){ lives--; sfxHurt(); if(lives<=0) stage1Over(); else resetPositions(); }
+    }
   });
-  const punchBtn=document.getElementById('punchBtn');
-  const doPunchTouch=(e)=>{ e.preventDefault(); ensureAudio(); if(actx&&actx.state==='suspended')actx.resume(); doPunch(); };
-  punchBtn.addEventListener('touchstart', doPunchTouch, {passive:false});
-  punchBtn.addEventListener('mousedown', doPunchTouch);
- 
-  // swipe on canvas
-  let touchStartX=0, touchStartY=0;
-  canvas.addEventListener('touchstart', e=>{
-    const t=e.touches[0]; touchStartX=t.clientX; touchStartY=t.clientY;
-    ensureAudio(); if(actx&&actx.state==='suspended')actx.resume();
-  }, {passive:true});
-  canvas.addEventListener('touchmove', e=>{ e.preventDefault(); }, {passive:false});
-  canvas.addEventListener('touchend', e=>{
-    const t=e.changedTouches[0];
-    const dx=t.clientX-touchStartX, dy=t.clientY-touchStartY;
-    if(Math.abs(dx)<12 && Math.abs(dy)<12) return; // treat as tap, ignore
-    if(Math.abs(dx)>Math.abs(dy)) player.nextDir = dx>0 ? {dx:1,dy:0} : {dx:-1,dy:0};
-    else player.nextDir = dy>0 ? {dx:0,dy:1} : {dx:0,dy:-1};
-  }, {passive:true});
- 
-  buildMaze();
-  loop();
+}
+function updateFright(){ if(frightTimer>0){ frightTimer--; if(frightTimer<=0) ghosts.forEach(function(g){ if(g.mode==='frightened') g.mode='normal'; }); } }
+
+function drawMaze(){
+  ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
+    var v=maze[r][c], x=c*CELL, y=r*CELL;
+    if(v===0){ ctx.fillStyle='#0e1430'; ctx.fillRect(x,y,CELL,CELL); ctx.strokeStyle='#3a5fd9'; ctx.lineWidth=1.5; ctx.strokeRect(x+1.5,y+1.5,CELL-3,CELL-3); }
+    else if(v===1){
+      var b=bonusAt(r,c);
+      if(b){ ctx.fillStyle=BONUS_COLOR[b.name]; ctx.beginPath(); ctx.arc(x+CELL/2,y+CELL/2,7,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle='#0a0a0a'; ctx.font='bold 9px monospace'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(b.name.charAt(0),x+CELL/2,y+CELL/2+0.5); ctx.textBaseline='alphabetic'; }
+      else { ctx.fillStyle=((r+c)%2===0)?'#ff7ad9':'#ffd23f'; ctx.beginPath(); ctx.arc(x+CELL/2,y+CELL/2,2.4,0,Math.PI*2); ctx.fill(); }
+    } else if(v===3){ var pulse=3.5+Math.sin(Date.now()/120)*1.5; ctx.fillStyle='#39ff14'; ctx.beginPath(); ctx.arc(x+CELL/2,y+CELL/2,pulse,0,Math.PI*2); ctx.fill(); }
+  }
+}
+function drawPlayer(){
+  ctx.save(); ctx.translate(player.x+CELL/2,player.y+CELL/2);
+  var a=0; if(player.dir.dx===-1) a=Math.PI; else if(player.dir.dy===1) a=Math.PI/2; else if(player.dir.dy===-1) a=-Math.PI/2;
+  ctx.rotate(a); var o=Math.abs(Math.sin(player.mouth))*0.28+0.05;
+  ctx.fillStyle='#39ff14'; ctx.beginPath(); ctx.arc(0,0,CELL/2-1,o*Math.PI,(2-o)*Math.PI); ctx.lineTo(0,0); ctx.closePath(); ctx.fill();
+  if(player.fx>0){ ctx.strokeStyle='rgba(255,255,255,'+(player.fx/12)+')'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(0,0,CELL*0.9+(12-player.fx)*1.2,0,Math.PI*2); ctx.stroke(); }
+  ctx.restore();
+}
+function drawGhost(g){
+  ctx.save(); ctx.translate(g.x+CELL/2,g.y+CELL/2);
+  var color=g.color;
+  if(g.mode==='frightened') color=(frightTimer<100&&Math.floor(frightTimer/8)%2===0)?'#fff':'#2a2ad9';
+  else if(g.mode==='eyes') color=null;
+  if(color){
+    ctx.fillStyle=color; ctx.beginPath(); ctx.arc(0,-2,CELL/2-2,Math.PI,0); ctx.lineTo(CELL/2-2,CELL/2-3);
+    for(var i=0;i<3;i++) ctx.lineTo(CELL/2-2-(i+0.5)*((CELL-4)/3),(i%2===0)?CELL/2-3:CELL/2-8);
+    ctx.lineTo(-(CELL/2-2),CELL/2-3); ctx.closePath(); ctx.fill();
+    if(g.mode!=='frightened'){ ctx.fillStyle='#10131a'; ctx.font='bold 8px monospace'; ctx.textAlign='center'; ctx.fillText(g.letter,0,7); }
+  }
+  var ex=g.dir.dx*2, ey=g.dir.dy*2;
+  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(-4+ex,-4+ey,3,0,Math.PI*2); ctx.arc(4+ex,-4+ey,3,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#123'; ctx.beginPath(); ctx.arc(-4+ex*1.6,-4+ey*1.6,1.4,0,Math.PI*2); ctx.arc(4+ex*1.6,-4+ey*1.6,1.4,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+function stepStage1(){
+  updatePlayer(); updateGhosts(); if(mode!=='stage1') return; checkCollisions(); if(mode!=='stage1') return; updateFright(); updateFloats();
+  if(dotsLeft<=0) stage1Done();
+}
+
+/* ---------------- overlay helpers ---------------- */
+function showPanel(html,see){ overlay.innerHTML='<div class="panel">'+html+'</div>'; overlay.className='overlay on'+(see?' see':''); overlay.scrollTop=0; }
+function hidePanel(){ overlay.className='overlay'; overlay.innerHTML=''; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+var tm=null;
+function runTimer(ms,onEnd){
+  clearInterval(tm); var left=ms, bar=$('qbar');
+  tm=setInterval(function(){ left-=100; if(bar) bar.style.width=Math.max(0,left/ms*100)+'%'; timer.left=left; if(left<=0){ clearInterval(tm); onEnd(); } },100);
+  timer.left=ms; timer.total=ms;
+}
+var timer={left:0,total:0};
+
+/* ---------------- screens ---------------- */
+var CARDS={
+  c1:{h:'BALITA: MULA 4, NAGING 1',p:[
+    'Noong Okt. 13, 2026, ibinaba ng House prosecution ang tatlo sa apat na article (kompidensyal na pondo, panunuhol, at mga pagbabanta).',
+    'Article II na lang ang itinutuloy: ang paratang na hindi maipaliwanag na yaman at hindi kumpletong deklarasyon ng ari-arian. Ayon sa prosekusyon, sapat na ang ebidensya para sa pagtanggal sa puwesto.',
+    'Itinatanggi ng depensa ang mga paratang at kinukuwestiyon ang ebidensya ng prosekusyon.'],
+    src:'GMA News • PNA (Okt. 2026)',next:'to2'},
+  c2:{h:'BALITA: PARATANG ≠ HATOL',p:[
+    'Ang mahigit P817 milyong "unexplained wealth" ay findings ng forensic analysis na iprinisinta ng prosekusyon. Hindi ito hatol ng Senado.',
+    'Kinukuwestiyon naman ng depensa ang pamamaraan at timeline ng pagsusuri, at nagprisinta ng sarili nitong mga saksi. Ang Senado — bilang hukom — ang titimbang sa lahat ng ebidensya.'],
+    src:'VERA Files (Nob. 2026)',next:'to3'},
+  c3:{h:'BALITA: BAKIT NAGBAGO ANG BILANG?',p:[
+    'May dalawang pananaw: (1) ang "all the Members of the Senate" ay ang buong 24, kaya 16 ang kailangan — ang unang ruling ng presiding officer noong Hulyo 6; (2) ang bibilangin lang ay ang mga senador na legal at aktwal na makakalahok.',
+    'Noong Set. 23, pumabor ang impeachment court sa ikalawang pananaw. Iginiit ng depensa na hindi maaaring iapela ang Hulyo 6 ruling; nagbabala naman ang prosekusyon sa posibleng "acquittal by default" kung bibilangin ang mga hindi makakalahok. Ibinasura ng Korte Suprema ang mga petisyon laban dito noong Set. 30. Iniulat na 14 ang kailangan sa kasalukuyang kalagayan.'],
+    src:'Manila Bulletin • GMA News • Philstar • Journal Online',next:'to_end'}
+};
+function showCard(key){
+  var c=CARDS[key];
+  showPanel('<h2>'+c.h+'</h2>'+c.p.map(function(t){return '<p>'+t+'</p>';}).join('')+'<p class="src">Pinagmulan: '+c.src+'</p><button class="btn" data-act="'+c.next+'">SUSUNOD ▶</button>');
+}
+function showTitle(){
+  stageNo=0; setMode('title'); updateHud();
+  showPanel('<h1>LABAN SA TIWALI</h1><div class="tag">ANG PAGLILITIS</div>'+
+    '<p style="text-align:center">Bantayan ang rekord. Kilatisin ang totoo sa tsismis. Bilangin ang boto.</p>'+
+    '<p style="text-align:center;color:#39e5ff">3 yugto • para sa lahat ng Pilipino</p>'+
+    '<button class="btn" data-act="intro1">SIMULAN</button>'+
+    '<p class="fine">Larong pang-edukasyon at satira. Hindi ito hatol — ang Senado ang magpapasya. Kathang-isip ang mga balakid; walang totoong tao ang ginagawang kontrabida. Datos hanggang Nob. 26, 2026.</p>',true);
+}
+function showIntro1(){
+  stageNo=1; setMode('intro1');
+  showPanel('<h2>YUGTO 1: ANG REKORD</h2>'+
+    '<p>Ikaw si <b style="color:#39ff14">BANTAY</b>, tagapagbantay ng paglilitis. Kolektahin ang buong rekord (mga tuldok). Ang berdeng <b>RESIBO</b> ay nagpapa-fact-check sa mga balakid!</p>'+
+    '<div class="legend">'+
+      '<div><span class="sw" style="background:#ff7ad9"></span><b>PEKE</b> — kumakalat na maling balita (umaabang sa daraanan mo)</div>'+
+      '<div><span class="sw" style="background:#ff9f1a"></span><b>ANTALA</b> — pampabagal, sunod nang sunod</div>'+
+      '<div><span class="sw" style="background:#b06bff"></span><b>INGAY</b> — away-away, paiba-iba ang galaw</div>'+
+    '</div>'+
+    '<p><b>TUTOL!</b> (SPACE o 🔨) — hampasin ang gavel sa malapit na balakid: <i>sustained!</i> Pag sablay, <i>overruled</i>. Kunin ang T / S / R para sa 2x–3x puntos.</p>'+
+    '<button class="btn" data-act="go1">SIMULAN ANG YUGTO 1</button>');
+}
+function startStage1(){
+  hidePanel(); scoreAtStart=score; lives=3; newMaze(); setMode('stage1');
+}
+function stage1Over(){
+  mode='over1'; setMode('over1'); sfxHurt();
+  showPanel('<h2 style="color:#ff7ad9">NAANTALA ANG PAGLILITIS</h2><p>Naubos ang tiwala. Ganyan talaga kapag pinabayaan ang rekord — subukan muli!</p><div class="scorebox"><span>Score sa yugtong ito</span><b>'+(score-scoreAtStart)+'</b></div><button class="btn" data-act="go1">ULIT ANG YUGTO 1</button>');
+  score=scoreAtStart; updateHud();
+}
+function stage1Done(){
+  mode='card1'; sfxWin(); score+=lives*300; stageScore[0]=score-scoreAtStart; setMode('card1'); showCard('c1');
+}
+
+/* ---------------- stage 2: Totoo o Tsismis ---------------- */
+var QBANK=[
+ {a:1,t:'Noong Hulyo 25, 2025, nagkaisang idineklara ng Korte Suprema na unconstitutional ang unang Articles of Impeachment laban kay VP Sara Duterte.',why:'Dahil sa one-year bar at due process. Sinabi rin ng Korte na hindi nito pinawawalang-sala ang VP sa mga paratang.',src:'GMA News'},
+ {a:1,t:'Noong Mayo 11, 2026, inimpeach ng Kamara si VP Sara sa ikalawang pagkakataon, sa botong 257.',why:'Ipinadala ang Articles sa Senado, na nag-convene bilang impeachment court noong Mayo 18, 2026.',src:'Inquirer'},
+ {a:1,t:'Nagsimula ang trial proper sa Senado noong Hulyo 6, 2026.',why:'Mayo 18 pa nag-convene ang Senado bilang impeachment court; Hulyo 6 nagsimula ang mismong paglilitis.',src:'Inquirer • Rappler'},
+ {a:1,t:'Kailangan ng two-thirds na boto ng Senado para ma-convict at matanggal sa puwesto ang isang impeached na opisyal.',why:'Nakasaad sa Art. XI, Sec. 3(6) ng Konstitusyon. Ang eksaktong bilang ay depende kung sino ang bibilangin — abangan ang Yugto 3!',src:'Konstitusyon • Inquirer'},
+ {a:1,t:'Noong Okt. 13, 2026, ibinaba ng prosekusyon ang tatlo sa apat na article; Article II (unexplained wealth) na lang ang itinutuloy.',why:'Ayon sa lead prosecutor, sapat na ang naipresentang ebidensya. Itinatanggi ng depensa ang mga paratang.',src:'GMA News • PNA'},
+ {a:1,t:'Noong Set. 23, 2026, binawi ng impeachment court ang naunang ruling na 16 boto ang kailangan para ma-convict.',why:'Ang two-thirds ay bibilangin na lang mula sa mga senador na legal at aktwal na makakalahok sa botohan.',src:'Manila Bulletin'},
+ {a:1,t:'Ibinasura ng Korte Suprema noong Set. 30, 2026 ang mga petisyon laban sa bagong interpretasyon ng bilang ng boto.',why:'Pagbasura ito sa mga petisyon — hindi ito hatol sa kaso mismo.',src:'Philstar'},
+ {a:1,t:'Ang mga prosecutor sa impeachment trial ay mga miyembro ng Kamara de Representantes.',why:'Sila ang nagtatanggol sa Articles of Impeachment sa harap ng Senado, na umuupo bilang hukom.',src:'Konstitusyon • Manila Times'},
+ {a:1,t:'Noong Peb. 5, 2025, inimpeach ng 215 miyembro ng Kamara si VP Sara — ang unang impeachment na kalaunan ay na-void ng Korte Suprema.',why:'Ang kasunod na impeachment ay noong Mayo 11, 2026.',src:'NPR • GMA News'},
+ {a:1,t:'Ayon sa Manila Times (Nob. 25, 2026), maaaring lumabas ang hatol sa linggo ng Dis. 14–18 — kung walang pagkaantala.',why:'Puwedeng umusad kung magkakaroon ng rebuttal o sur-rebuttal. Sa Dis. 1–4 ang susunod na pagharap ng mga saksi ng depensa.',src:'Manila Times'},
+ {a:0,t:'Ang Kamara ang humahatol sa impeachment trial.',why:'Ang Kamara ang nag-iimpeach (nagsasampa ng Articles). Ang Senado, bilang impeachment court, ang humahatol.',src:'Konstitusyon, Art. XI'},
+ {a:0,t:'Pinawalang-bisa ng Korte Suprema ang unang impeachment dahil napatunayang walang kasalanan si VP Sara.',why:'Hindi. Sinabi ng Korte na hindi nito pinawawalang-sala ang VP; ang batayan ay one-year bar at due process.',src:'GMA News'},
+ {a:0,t:'Kapag na-impeach ng Kamara ang isang opisyal, ibig sabihin ay guilty na siya.',why:'Hindi. Ang impeachment ay pormal na paratang ng Kamara (parang sakdal). Ang Senado ang magpapasya kung guilty o hindi.',src:'Konstitusyon, Art. XI'},
+ {a:0,t:'Napatunayan na ng Senado ang mahigit P817 milyong "unexplained wealth" ni VP Sara.',why:'Hindi pa. Findings ito ng forensic analysis na iprinisinta ng prosekusyon; kinukuwestiyon ng depensa ang pamamaraan nito. Wala pang hatol.',src:'VERA Files'},
+ {a:0,t:'Kapag na-convict sa impeachment, makukulong agad ang opisyal.',why:'Hindi. Ang parusa ay pagtanggal sa puwesto at pagbabawal humawak ng posisyon. Puwede pa ring sampahan ng ordinaryong kaso sa korte.',src:'Konstitusyon, Art. XI Sec. 3(7)'},
+ {a:0,t:'Hindi nagbago ang batayan ng bilang ng boto para ma-convict mula Hulyo 6 hanggang ngayon.',why:'Nagbago noong Set. 23: base na sa mga senador na makakalahok. May ulat na 14 boto ang kailangan sa kasalukuyang kalagayan.',src:'Manila Bulletin • Journal Online'},
+ {a:0,t:'Apat na article pa rin ang itinutuloy ng prosekusyon hanggang ngayon.',why:'Hindi. Mula Okt. 13, 2026, Article II na lang.',src:'GMA News'},
+ {a:0,t:'Tapos na ang paglilitis at nagbigay na ng hatol ang Senado (hanggang Nob. 26, 2026).',why:'Hindi pa. Nasa yugto pa ng depensa; ang target ng hatol ay Dis. 14–18 at maaaring umusad.',src:'Manila Times'},
+ {a:0,t:'Natuloy hanggang hatol ang unang impeachment trial noong 2025.',why:'Hindi. Na-void ito ng Korte Suprema noong Hulyo 25, 2025 — walang naganap na paglilitis sa Senado.',src:'GMA News'}
+];
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function pickQuestions(){
+  var T=shuffle(QBANK.filter(function(q){return q.a===1;})).slice(0,4);
+  var F=shuffle(QBANK.filter(function(q){return q.a===0;})).slice(0,4);
+  return shuffle(T.concat(F));
+}
+var quiz={list:[],i:0,streak:0,right:0,open:false};
+function showIntro2(){
+  stageNo=2; setMode('intro2');
+  showPanel('<h2>YUGTO 2: TOTOO O TSISMIS?</h2>'+
+    '<p>8 pahayag tungkol sa impeachment trial. Piliin kung <b style="color:#39ff14">TOTOO</b> o <b style="color:#ff7ad9">TSISMIS</b> bago maubos ang oras. Mas mabilis = mas maraming puntos; may bonus sa tuloy-tuloy na tama.</p>'+
+    '<p>Bawat sagot may paliwanag at pinagmulan. Tip: ang "paratang" ay hindi pa "hatol."</p>'+
+    '<button class="btn" data-act="go2">SIMULAN ANG YUGTO 2</button>');
+}
+function startStage2(){ scoreAtStart=score; quiz={list:pickQuestions(),i:0,streak:0,right:0,open:false}; showQuestion(); }
+function showQuestion(){
+  var q=quiz.list[quiz.i]; quiz.open=true;
+  showPanel('<div class="qhead"><span>TOTOO O TSISMIS?</span><span>'+(quiz.i+1)+'/'+quiz.list.length+'</span></div>'+
+    '<div class="timer"><i id="qbar"></i></div><p class="qtext">'+esc(q.t)+'</p>'+
+    '<div class="qbtns"><button class="btn" data-act="ans" data-v="1">TOTOO</button><button class="btn pink" data-act="ans" data-v="0">TSISMIS</button></div>'+
+    '<div class="streak">TULOY-TULOY NA TAMA: '+quiz.streak+'</div>');
+  runTimer(15000,function(){ answer(null); });
+}
+function answer(v){
+  if(!quiz.open) return; quiz.open=false; clearInterval(tm);
+  var q=quiz.list[quiz.i], ok=(v!==null)&&((v===1)===(q.a===1)), pts=0;
+  if(ok){ quiz.streak++; quiz.right++; var secs=Math.max(0,Math.round(timer.left/1000)); pts=100+secs*8+Math.min(quiz.streak-1,4)*20; score+=pts; sfxRight(); }
+  else { quiz.streak=0; sfxWrong(); }
+  updateHud();
+  var head= ok?'<div class="verdict ok">TAMA! +'+pts+'</div>' : '<div class="verdict bad">'+(v===null?'NAUBUSAN NG ORAS':'MALI')+'</div>';
+  var ans = '<p><b>'+(q.a===1?'TOTOO':'TSISMIS')+'</b> ang pahayag.</p>';
+  showPanel(head+ans+'<p class="why">'+esc(q.why)+'</p><p class="src">Pinagmulan: '+esc(q.src)+'</p>'+
+    '<button class="btn" data-act="qnext">'+(quiz.i+1>=quiz.list.length?'TAPOS NA ▶':'SUSUNOD ▶')+'</button>');
+}
+function nextQuestion(){ quiz.i++; if(quiz.i>=quiz.list.length){ stageScore[1]=score-scoreAtStart; setMode('card2'); showCard('c2'); } else showQuestion(); }
+
+/* ---------------- stage 3: Ang Bilangan ---------------- */
+function needFor(N){ return Math.floor((2*N+2)/3); }   // ceil(2N/3), integer-safe
+function seatSvg(N,need,reveal){
+  var out={}, outCount=24-N, k, idx;
+  for(k=0;k<outCount;k++){ idx=Math.floor((k+0.5)*24/outCount); out[idx]=true; }
+  var able=0, parts='<svg class="seats" viewBox="0 0 300 150" role="img" aria-label="24 upuan ng Senado">';
+  for(var i=0;i<SEATS.length;i++){
+    var s=SEATS[i], x=150+Math.cos(s.ang)*s.r*1.25, y=128-Math.sin(s.ang)*s.r*0.98, cls='seat';
+    if(out[i]) cls+=' out'; else { able++; cls+= (reveal && able<=need)?' yes':' able'; }
+    parts+='<circle class="'+cls+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9" style="transition-delay:'+(i*28)+'ms"></circle>';
+  }
+  return parts+'</svg>';
+}
+function makeOptions(N,need){
+  var set={}; set[need]=1; set[Math.floor(2*N/3)]=1; set[Math.floor(N/2)+1]=1; set[need+1]=1; set[need-1]=1; set[N]=1;
+  var arr=Object.keys(set).map(Number).filter(function(n){return n>0;});
+  var rest=shuffle(arr.filter(function(n){return n!==need;})).slice(0,3);
+  return shuffle(rest.concat([need])).sort(function(a,b){return a-b;});
+}
+var cnt={rounds:[],i:0,open:false};
+function showIntro3(){
+  stageNo=3; setMode('intro3');
+  showPanel('<h2>YUGTO 3: ANG BILANGAN</h2>'+
+    '<p>Para ma-convict ang isang impeached na opisyal, kailangan ng <b>two-thirds</b> na boto. Pero two-thirds ng ilan? Depende kung ilang senador ang makakalahok.</p>'+
+    '<p>Sa bawat round, ilang upuan ang may <span style="color:#9be59b">puting guhit</span> (makakalahok) at ilan ang <span style="color:#777">kupas</span> (hindi makakalahok). Piliin ang tamang bilang ng boto — laging pataas ang bilog dahil "at least" two-thirds.</p>'+
+    '<button class="btn" data-act="go3">SIMULAN ANG YUGTO 3</button>');
+}
+function startStage3(){
+  scoreAtStart=score;
+  var pool=shuffle([18,19,20,22,23]).slice(0,3);
+  cnt={rounds:[{N:24,note:'ang buong Senado — ang unang ruling noong Hulyo 6'},{N:21,note:'halimbawa lang, para sa pagsasanay'}].concat(pool.map(function(n){return {N:n,note:''};})),i:0,open:false};
+  showRound();
+}
+function showRound(){
+  var r=cnt.rounds[cnt.i], need=needFor(r.N); cnt.open=true;
+  showPanel('<div class="qhead"><span>ANG BILANGAN</span><span>'+(cnt.i+1)+'/'+cnt.rounds.length+'</span></div>'+
+    '<div class="timer"><i id="qbar"></i></div>'+seatSvg(r.N,need,false)+
+    '<p class="qtext sm"><b>'+r.N+'</b> ang senador na makakalahok'+(r.note?' ('+r.note+')':'')+'. Ilang boto ang katumbas ng <b>two-thirds</b>?</p>'+
+    '<div class="opts">'+makeOptions(r.N,need).map(function(o){return '<button class="btn alt" data-act="pick" data-v="'+o+'">'+o+'</button>';}).join('')+'</div>');
+  runTimer(12000,function(){ pick(null); });
+}
+function pick(v){
+  if(!cnt.open) return; cnt.open=false; clearInterval(tm);
+  var r=cnt.rounds[cnt.i], need=needFor(r.N), ok=(v===need), pts=0;
+  if(ok){ var secs=Math.max(0,Math.round(timer.left/1000)); pts=150+secs*10; score+=pts; sfxRight(); } else sfxWrong();
+  updateHud();
+  var head= ok?'<div class="verdict ok">TAMA! +'+pts+'</div>':'<div class="verdict bad">'+(v===null?'NAUBUSAN NG ORAS':'MALI')+' — '+need+' ang sagot</div>';
+  showPanel(head+seatSvg(r.N,need,false)+
+    '<p>2 × '+r.N+' ÷ 3 = '+(2*r.N/3).toFixed(2)+' → kailangan ng <b>'+need+'</b> boto (pataas). Kulang ng '+(r.N-need)+' boto bago maging unanimous.</p>'+
+    '<button class="btn" data-act="rnext">'+(cnt.i+1>=cnt.rounds.length?'TAPOS NA ▶':'SUSUNOD ▶')+'</button>');
+  // animate the green "boto" seats
+  setTimeout(function(){ var seatsEl=overlay.querySelector('.seats'); if(seatsEl){ var able=0; var items=seatsEl.querySelectorAll('.seat'); for(var i=0;i<items.length;i++){ if(items[i].classList.contains('out')) continue; able++; if(able<=need){ items[i].classList.remove('able'); items[i].classList.add('yes'); } } } },40);
+}
+function nextRound(){ cnt.i++; if(cnt.i>=cnt.rounds.length){ stageScore[2]=score-scoreAtStart; setMode('card3'); showCard('c3'); } else showRound(); }
+
+/* ---------------- ending ---------------- */
+function rankOf(s){ return s>=5200?'HUKOM NG KATOTOHANAN':(s>=3800?'TAGAPAGBANTAY NG BAYAN':(s>=2400?'MULAT NA MAMAMAYAN':'BAGUHANG MANONOOD')); }
+var SOURCES=[
+ ['GMA News — SC: unconstitutional ang unang Articles (Hulyo 2025)','https://www.gmanetwork.com/news/topstories/nation/953766/sc-declares-articles-of-impeachment-vs-sara-duterte-unconstitutional/story/'],
+ ['GMA News — SC: final ang desisyon (Ene. 2026)','https://www.gmanetwork.com/news/topstories/nation/974596/sc-upholds-ruling-voiding-sara-duterte-impeachment-articles/story/'],
+ ['GMA News — 3 article ibinaba, Article II nanatili (Okt. 2026)','https://www.gmanetwork.com/news/topstories/nation/1005740/prosecution-drops-3-articles-retains-article-ii-in-sara-duterte-impeachment-trial/story/'],
+ ['PNA — Prosekusyon, ibinaba ang 3 article','https://www.pna.gov.ph/article/house-prosecution-drops-impeachment-raps-vs-vp-sara-except-unexplained-wealth'],
+ ['Manila Bulletin — Binawi ang 16-boto na ruling (Set. 23, 2026)','https://mb.com.ph/2026/09/23/impeachment-court-overturns-ruling-reduces-voting-threshold-to-convict-duterte'],
+ ['Philstar — SC, ibinasura ang mga petisyon sa bilang ng boto','https://www.philstar.com/headlines/2026/09/30/2560026/sc-dismisses-petitions-vs-vote-threshold-sara-duterte-impeachment-trial'],
+ ['VERA Files — Linggo 17 ng paglilitis','https://verafiles.org/articles/week-17-sara-duterte-impeachment-trial-defense-fails-to-counter-p817-m-wealth-findings'],
+ ['Manila Times — Hatol, inaasahan sa susunod na buwan (Nob. 25, 2026)','https://www.manilatimes.net/2026/11/25/news/impeachment-verdict-expected-next-month/2477352'],
+ ['Inquirer — Everything you need to know','https://newsinfo.inquirer.net/2257487/sara-duterte-impeachment-trial-everything-you-need-to-know']
+];
+function bestScore(){ try{ var b=parseInt(localStorage.getItem('lst_best')||'0',10); if(score>b){ localStorage.setItem('lst_best',String(score)); b=score; } return b; }catch(e){ return score; } }
+function showEnd(){
+  stageNo=3; setMode('end'); updateHud(); var best=bestScore();
+  showPanel('<h2>TAPOS ANG LARO — HINDI PA ANG PAGLILITIS</h2>'+
+    '<div class="rank">★ '+rankOf(score)+' ★</div>'+
+    '<div class="scorebox"><span>Yugto 1 — Ang Rekord</span><b>'+stageScore[0]+'</b><span>Yugto 2 — Totoo o Tsismis</span><b>'+stageScore[1]+'</b><span>Yugto 3 — Ang Bilangan</span><b>'+stageScore[2]+'</b><span>KABUUAN</span><b>'+score+'</b><span>Pinakamataas mo</span><b>'+best+'</b></div>'+
+    '<p><b>Ano ang susunod sa totoong paglilitis?</b> Ayon sa Manila Times (Nob. 25): Dis. 1–4 ang pagharap ng mga saksi ng depensa; Dis. 9–11 ang formal offer of evidence; target ang hatol sa linggo ng Dis. 14–18 — maaaring umusad. Ang Senado ang magpapasya.</p>'+
+    '<button class="btn" data-act="share">I-SHARE ANG SCORE KO</button>'+
+    '<button class="btn alt small" data-act="sources">MGA PINAGMULAN (basahin mismo!)</button>'+
+    '<button class="btn alt small" data-act="again">LARO ULIT</button>');
+}
+function showSources(){
+  showPanel('<h2>MGA PINAGMULAN</h2><p>Huwag maniwala sa akin lang — basahin ang mismong balita:</p><div class="srclist">'+
+    SOURCES.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>';}).join('')+'</div>'+
+    '<p class="src">Datos hanggang Nob. 26, 2026. Maaaring magbago ang takbo ng kaso.</p><button class="btn" data-act="back_end">◀ BUMALIK</button>');
+}
+function shareScore(){
+  var text='Nakakuha ako ng '+score+' puntos ('+rankOf(score)+') sa LABAN SA TIWALI: ANG PAGLILITIS! Kaya mo bang higitan? 🔨 '+SITE+'?v=4';
+  if(navigator.share){ navigator.share({title:'LABAN SA TIWALI: ANG PAGLILITIS',text:text}).catch(function(){}); return; }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ alert('Na-copy ang score mo! I-paste sa Facebook.'); }).catch(function(){ prompt('Kopyahin ito:',text); }); }
+  else prompt('Kopyahin ito:',text);
+}
+
+/* ---------------- wiring ---------------- */
+overlay.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-act]'):null; if(!b) return;
+  ensureAudio(); var a=b.getAttribute('data-act'), v=b.getAttribute('data-v');
+  if(a==='intro1') showIntro1();
+  else if(a==='go1') startStage1();
+  else if(a==='to2') showIntro2();
+  else if(a==='go2') startStage2();
+  else if(a==='ans') answer(parseInt(v,10));
+  else if(a==='qnext') nextQuestion();
+  else if(a==='to3') showIntro3();
+  else if(a==='go3') startStage3();
+  else if(a==='pick') pick(parseInt(v,10));
+  else if(a==='rnext') nextRound();
+  else if(a==='to_end') showEnd();
+  else if(a==='share') shareScore();
+  else if(a==='sources') showSources();
+  else if(a==='back_end') showEnd();
+  else if(a==='again'){ score=0; lives=3; stageScore=[0,0,0]; showTitle(); }
+});
+window.addEventListener('keydown',function(e){
+  if(mode==='stage1'){
+    if(e.code==='Space'){ if(!keys.Space) doPunch(); keys.Space=true; e.preventDefault(); return; }
+    keys[e.code]=true; if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.code)>-1) e.preventDefault();
+  } else if(mode==='intro2'||quiz.open){
+    if(quiz.open&&e.code==='ArrowLeft') answer(1); else if(quiz.open&&e.code==='ArrowRight') answer(0);
+  }
+});
+window.addEventListener('keyup',function(e){ keys[e.code]=false; });
+
+var dbtns=document.querySelectorAll('.dbtn');
+for(var i=0;i<dbtns.length;i++){ (function(btn){
+  var dx=parseInt(btn.getAttribute('data-dx'),10), dy=parseInt(btn.getAttribute('data-dy'),10);
+  btn.addEventListener('pointerdown',function(e){ e.preventDefault(); ensureAudio(); player.nextDir={dx:dx,dy:dy}; });
+})(dbtns[i]); }
+$('tutolBtn').addEventListener('pointerdown',function(e){ e.preventDefault(); ensureAudio(); doPunch(); });
+
+var tsx=0, tsy=0;
+canvas.addEventListener('touchstart',function(e){ var t=e.touches[0]; tsx=t.clientX; tsy=t.clientY; ensureAudio(); },{passive:true});
+canvas.addEventListener('touchmove',function(e){ if(mode==='stage1') e.preventDefault(); },{passive:false});
+canvas.addEventListener('touchend',function(e){
+  if(mode!=='stage1') return; var t=e.changedTouches[0], dx=t.clientX-tsx, dy=t.clientY-tsy;
+  if(Math.abs(dx)<12&&Math.abs(dy)<12) return;
+  if(Math.abs(dx)>Math.abs(dy)) player.nextDir=dx>0?{dx:1,dy:0}:{dx:-1,dy:0}; else player.nextDir=dy>0?{dx:0,dy:1}:{dx:0,dy:-1};
+},{passive:true});
+
+function loop(){
+  tClock++;
+  if(mode==='stage1'){ stepStage1(); }
+  if(mode==='stage1'||mode==='over1'){
+    drawMaze(); ghosts.forEach(drawGhost); drawPlayer(); drawFloats();
+  } else drawChamber();
+  updateHud();
+  requestAnimationFrame(loop);
+}
+
+window.__lst={ // small hook used by automated checks
+  state:function(){return {mode:mode,score:score,lives:lives,dotsLeft:dotsLeft};},
+  needFor:needFor, QBANK:QBANK, step:stepStage1, setDots:function(n){dotsLeft=n;}, quiz:function(){return quiz;}, cnt:function(){return cnt;}
+};
+
+buildMaze(); showTitle(); loop();
 })();
 </script>
 </body>
